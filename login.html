@@ -4,216 +4,201 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description" content="Sign in or create an account on the AEBSA Digital Hub to access departmental resources and information.">
+    <meta name="description" content="Access the AEBSA Digital Hub for departmental information, academic resources and student services.">
 
     <title>Sign In | AEBSA Digital Hub</title>
 
-    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="./css/styles.css?v=2">
 </head>
 
 <body class="auth-page">
 
-<div class="auth-container">
+    <main class="auth-container">
 
-    <a href="index.html" class="back-link">
-        ← Back to Homepage
-    </a>
+        <a href="index.html" class="back-link">
+            &larr; Back to Homepage
+        </a>
 
-    <div class="auth-card">
+        <section class="auth-card">
 
-        <div class="auth-heading">
-            <span class="brand-mark">AEB</span>
+            <header class="auth-heading">
 
-            <h1>AEBSA Digital Hub</h1>
+                <span class="brand-mark">AEB</span>
 
-            <p>Your departmental digital centre.</p>
-        </div>
+                <h1>Welcome Back</h1>
 
-        <div class="auth-tabs">
+                <p>Sign in to access your departmental hub.</p>
 
-            <button
-                type="button"
-                id="login-tab"
-                class="active">
-                Sign In
-            </button>
-
-            <button
-                type="button"
-                id="register-tab">
-                Create Account
-            </button>
-
-        </div>
+            </header>
 
 
-        <!-- SIGN IN FORM -->
+            <div class="auth-tabs">
 
-        <form id="login-form">
+                <button
+                    type="button"
+                    id="login-tab"
+                    class="active">
+                    Sign In
+                </button>
 
-            <label for="login-email">
-                Email Address
-            </label>
+                <button
+                    type="button"
+                    id="register-tab">
+                    Create Account
+                </button>
 
-            <input
-                type="email"
-                id="login-email"
-                placeholder="Enter your email address"
-                autocomplete="email"
-                required
-            >
+            </div>
 
-            <label for="login-password">
-                Password
-            </label>
 
-            <input
-                type="password"
-                id="login-password"
-                placeholder="Enter your password"
-                autocomplete="current-password"
-                required
-            >
+            <!-- SIGN IN -->
 
-            <button
-                type="submit"
-                class="btn btn-primary full-width">
-                Sign In
-            </button>
+            <form id="login-form">
 
-            <p class="form-note">
-                Having trouble accessing your account?
-                Contact the departmental administrator @ +2349076555834.
+                <label for="login-email">
+                    Email Address
+                </label>
+
+                <input
+                    type="email"
+                    id="login-email"
+                    placeholder="Enter your email address"
+                    autocomplete="email"
+                    required
+                >
+
+                <label for="login-password">
+                    Password
+                </label>
+
+                <input
+                    type="password"
+                    id="login-password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button
+                    type="submit"
+                    class="btn btn-primary full-width">
+                    Sign In
+                </button>
+
+                <p class="form-note">
+                    Need help? Contact the administrator:
+                    <a href="tel:+2349076555834">
+                        +234 907 655 5834
+                    </a>
+                </p>
+
+            </form>
+
+
+            <!-- CREATE ACCOUNT -->
+
+            <form id="register-form" class="hidden">
+
+                <label for="register-name">
+                    Full Name
+                </label>
+
+                <input
+                    type="text"
+                    id="register-name"
+                    placeholder="Enter your full name"
+                    autocomplete="name"
+                    required
+                >
+
+                <label for="register-email">
+                    Email Address
+                </label>
+
+                <input
+                    type="email"
+                    id="register-email"
+                    placeholder="Enter your email address"
+                    autocomplete="email"
+                    required
+                >
+
+                <label for="register-matric">
+                    Matriculation Number
+                </label>
+
+                <input
+                    type="text"
+                    id="register-matric"
+                    placeholder="Enter your matric number"
+                    required
+                >
+
+                <label for="register-level">
+                    Current Level
+                </label>
+
+                <select id="register-level" required>
+
+                    <option value="">Select Level</option>
+                    <option value="100">100 Level</option>
+                    <option value="200">200 Level</option>
+                    <option value="300">300 Level</option>
+                    <option value="400">400 Level</option>
+
+                </select>
+
+                <label for="register-password">
+                    Create Password
+                </label>
+
+                <input
+                    type="password"
+                    id="register-password"
+                    placeholder="Minimum 8 characters"
+                    minlength="8"
+                    autocomplete="new-password"
+                    required
+                >
+
+                <button
+                    type="submit"
+                    class="btn btn-primary full-width">
+                    Create Account
+                </button>
+
+                <p class="form-note">
+                    New accounts receive student access.
+                    Executive and administrator permissions
+                    are assigned separately.
+                </p>
+
+            </form>
+
+
+            <!-- AUTHENTICATION MESSAGE -->
+
+            <p
+                id="auth-message"
+                class="message"
+                role="status"
+                aria-live="polite">
             </p>
 
-        </form>
+
+            <footer class="auth-footer">
+
+                <span>AEBSA Digital Hub</span>
+
+                <p>One department. One digital centre.</p>
+
+            </footer>
+
+        </section>
+
+    </main>
 
 
-        <!-- REGISTRATION FORM -->
-
-        <form id="register-form" class="hidden">
-
-            <label for="register-name">
-                Full Name
-            </label>
-
-            <input
-                type="text"
-                id="register-name"
-                placeholder="Enter your full name"
-                autocomplete="name"
-                required
-            >
-
-            <label for="register-email">
-                Email Address
-            </label>
-
-            <input
-                type="email"
-                id="register-email"
-                placeholder="Enter your email"
-                autocomplete="email"
-                required
-            >
-
-            <label for="register-matric">
-                Matriculation Number
-            </label>
-
-            <input
-                type="text"
-                id="register-matric"
-                placeholder="Enter your matric number"
-                required
-            >
-
-            <label for="register-level">
-                Current Level
-            </label>
-
-            <select id="register-level" required>
-
-                <option value="">
-                    Select Level
-                </option>
-
-                <option value="100">
-                    100 Level
-                </option>
-
-                <option value="200">
-                    200 Level
-                </option>
-
-                <option value="300">
-                    300 Level
-                </option>
-
-                <option value="400">
-                    400 Level
-                </option>
-
-            </select>
-
-            <label for="register-password">
-                Create Password
-            </label>
-
-            <input
-                type="password"
-                id="register-password"
-                placeholder="Minimum 8 characters"
-                minlength="8"
-                autocomplete="new-password"
-                required
-            >
-
-            <button
-                type="submit"
-                class="btn btn-primary full-width">
-                Create Account
-            </button>
-
-            <p class="form-note">
-                Student accounts are created with student
-                permissions. Executive and administrator
-                permissions are assigned separately.
-            </p>
-
-        </form>
-
-
-        <!-- AUTHENTICATION FEEDBACK -->
-
-        <p
-            id="auth-message"
-            class="message"
-            role="status"
-            aria-live="polite">
-        </p>
-
-
-        <div class="auth-footer">
-
-            <p>
-                AEBSA Digital Hub
-            </p>
-
-            <span>
-                Connecting our department digitally.
-            </span>
-
-        </div>
-
-    </div>
-
-</div>
-
-
-<!-- SUPABASE AUTHENTICATION SCRIPT -->
-
-<script type="module" src="js/auth.js"></script>
+    <script type="module" src="./js/auth.js"></script>
 
 </body>
 </html>
