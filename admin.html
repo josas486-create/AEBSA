@@ -845,6 +845,10 @@
                 <span>Seminar Topics</span>
             </a>
 
+            <a href="#issues-management">
+                <span>📢</span> Student Voice
+            </a>
+
         </nav>
 
         <div class="sidebar-label">ACCOUNT</div>
@@ -1303,6 +1307,42 @@
     </div>
 
 </section>
+
+<!-- STUDENT ISSUES MANAGEMENT -->
+<section class="admin-section" id="issues-management">
+
+    <div class="section-heading">
+        <div>
+            <span class="section-label">STUDENT FEEDBACK</span>
+            <h2>Student Voice</h2>
+            <p>Receive, review and respond to student concerns.</p>
+        </div>
+    </div>
+
+    <div class="admin-panel">
+
+        <div class="panel-header">
+            <div>
+                <h3>Submitted Issues</h3>
+                <p>Complaints, reports and suggestions from students.</p>
+            </div>
+
+            <select id="issue-status-filter">
+                <option value="All">All Issues</option>
+                <option value="Pending">Pending</option>
+                <option value="Under Review">Under Review</option>
+                <option value="Resolved">Resolved</option>
+                <option value="Rejected">Rejected</option>
+            </select>
+        </div>
+
+        <div id="admin-issues">
+            <p>Loading student submissions...</p>
+        </div>
+
+    </div>
+</section>
+
 
 
         <!-- NOTIFICATIONS -->
