@@ -1,18 +1,805 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description" content="AEBSA Digital Hub Administration Centre">
+    <title>Admin Dashboard | AEBSA Digital Hub</title>
 
-    <title>Administration Centre | AEBSA Digital Hub</title>
+    <link rel="stylesheet" href="css/styles.css">
 
-    <link rel="stylesheet" href="./css/styles.css?v=3">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --admin-navy: #102A43;
+            --admin-dark: #071B2D;
+            --admin-blue: #176B9A;
+            --admin-teal: #078A8C;
+            --admin-gold: #F2B544;
+            --admin-orange: #E78335;
+            --admin-green: #16845B;
+            --admin-red: #C74747;
+            --admin-bg: #F1F5F9;
+            --admin-white: #FFFFFF;
+            --admin-text: #172B3A;
+            --admin-muted: #718096;
+            --admin-border: #E1E8EF;
+            --admin-shadow: 0 12px 35px rgba(16, 42, 67, 0.07);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: var(--admin-bg);
+            color: var(--admin-text);
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        button,
+        input,
+        textarea,
+        select {
+            font: inherit;
+        }
+
+        /* MAIN LAYOUT */
+
+        .admin-layout {
+            min-height: 100vh;
+            display: flex;
+        }
+
+        /* SIDEBAR */
+
+        .admin-sidebar {
+            width: 255px;
+            min-width: 255px;
+            min-height: 100vh;
+            background: var(--admin-dark);
+            color: white;
+            padding: 28px 18px;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            z-index: 20;
+        }
+
+        .admin-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 10px 30px;
+            border-bottom: 1px solid rgba(255,255,255,0.12);
+        }
+
+        .admin-brand-mark {
+            width: 43px;
+            height: 43px;
+            border-radius: 12px;
+            background: var(--admin-gold);
+            color: var(--admin-dark);
+            display: grid;
+            place-items: center;
+            font-family: 'Manrope', sans-serif;
+            font-size: 15px;
+            font-weight: 800;
+        }
+
+        .admin-brand-text strong {
+            display: block;
+            font-size: 15px;
+            letter-spacing: 0.5px;
+        }
+
+        .admin-brand-text span {
+            display: block;
+            color: #AAB9C8;
+            font-size: 11px;
+            margin-top: 4px;
+        }
+
+        .sidebar-label {
+            color: #8296A9;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            padding: 28px 12px 12px;
+        }
+
+        .sidebar-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px 14px;
+            color: #D5DFE8;
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: 9px;
+            transition: 0.2s ease;
+        }
+
+        .sidebar-nav a:hover,
+        .sidebar-nav a.active {
+            background: rgba(242,181,68,0.15);
+            color: var(--admin-gold);
+        }
+
+        .nav-icon {
+            width: 22px;
+            text-align: center;
+            font-size: 17px;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            padding-top: 25px;
+        }
+
+        .sidebar-note {
+            padding: 16px;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(255,255,255,0.09);
+            margin-bottom: 15px;
+        }
+
+        .sidebar-note strong {
+            display: block;
+            font-size: 12px;
+            color: var(--admin-gold);
+            margin-bottom: 6px;
+        }
+
+        .sidebar-note p {
+            margin: 0;
+            font-size: 11px;
+            line-height: 1.6;
+            color: #B8C6D3;
+        }
+
+        .sidebar-signout {
+            width: 100%;
+            border: 1px solid rgba(255,255,255,0.2);
+            background: transparent;
+            color: white;
+            padding: 12px;
+            border-radius: 9px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+
+        .sidebar-signout:hover {
+            background: var(--admin-red);
+            border-color: var(--admin-red);
+        }
+
+        /* MAIN CONTENT */
+
+        .admin-main {
+            width: calc(100% - 255px);
+            margin-left: 255px;
+            padding: 30px 38px 50px;
+        }
+
+        .admin-topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+
+        .topbar-left small {
+            color: var(--admin-muted);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .topbar-left h2 {
+            margin: 6px 0 0;
+            font-family: 'Manrope', sans-serif;
+            font-size: 23px;
+            font-weight: 800;
+            color: var(--admin-navy);
+        }
+
+        .admin-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: white;
+            border: 1px solid var(--admin-border);
+            border-radius: 30px;
+            padding: 10px 15px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--admin-green);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #20B77A;
+            border-radius: 50%;
+        }
+
+        /* WELCOME BANNER */
+
+        .admin-welcome {
+            position: relative;
+            overflow: hidden;
+            padding: 34px 36px;
+            border-radius: 17px;
+            color: white;
+            background: linear-gradient(115deg, #102A43 0%, #164F70 65%, #087E83 100%);
+            box-shadow: var(--admin-shadow);
+            margin-bottom: 30px;
+        }
+
+        .admin-welcome::after {
+            content: "";
+            position: absolute;
+            width: 260px;
+            height: 260px;
+            border: 35px solid rgba(255,255,255,0.06);
+            border-radius: 50%;
+            right: -65px;
+            top: -105px;
+        }
+
+        .welcome-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome-tag {
+            display: inline-block;
+            padding: 7px 12px;
+            background: rgba(242,181,68,0.18);
+            color: #FFD477;
+            border-radius: 5px;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            margin-bottom: 13px;
+        }
+
+        .admin-welcome h1 {
+            font-family: 'Manrope', sans-serif;
+            font-size: clamp(25px, 3vw, 34px);
+            margin: 0 0 9px;
+            font-weight: 800;
+        }
+
+        .admin-welcome p {
+            margin: 0;
+            max-width: 570px;
+            color: #D9E7F0;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        /* SECTION HEADINGS */
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 15px;
+            margin: 35px 0 18px;
+        }
+
+        .section-heading small {
+            color: var(--admin-teal);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .section-heading h2 {
+            margin: 5px 0 0;
+            font-family: 'Manrope', sans-serif;
+            font-size: 21px;
+            color: var(--admin-navy);
+            font-weight: 800;
+        }
+
+        .section-heading p {
+            color: var(--admin-muted);
+            font-size: 12px;
+            margin: 6px 0 0;
+        }
+
+        /* STATISTICS */
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 17px;
+        }
+
+        .stat-card {
+            position: relative;
+            overflow: hidden;
+            background: white;
+            border: 1px solid var(--admin-border);
+            border-radius: 13px;
+            padding: 22px;
+            box-shadow: 0 5px 18px rgba(16,42,67,0.035);
+            transition: 0.2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--admin-shadow);
+        }
+
+        .stat-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--card-color, var(--admin-blue));
+        }
+
+        .stat-card:nth-child(1) {
+            --card-color: var(--admin-blue);
+        }
+
+        .stat-card:nth-child(2) {
+            --card-color: var(--admin-orange);
+        }
+
+        .stat-card:nth-child(3) {
+            --card-color: var(--admin-teal);
+        }
+
+        .stat-card:nth-child(4) {
+            --card-color: var(--admin-green);
+        }
+
+        .stat-label {
+            display: block;
+            color: var(--admin-muted);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .stat-card h2 {
+            color: var(--admin-navy);
+            font-family: 'Manrope', sans-serif;
+            font-size: 31px;
+            margin: 13px 0 0;
+            font-weight: 800;
+        }
+
+        /* CONTENT GRID */
+
+        .admin-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        /* PANELS */
+
+        .admin-panel {
+            background: white;
+            border: 1px solid var(--admin-border);
+            border-radius: 14px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(16,42,67,0.035);
+            scroll-margin-top: 25px;
+        }
+
+        .panel-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 18px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--admin-border);
+        }
+
+        .panel-icon {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            border-radius: 11px;
+            font-size: 19px;
+            flex-shrink: 0;
+        }
+
+        .icon-blue {
+            background: #E7F1FA;
+            color: var(--admin-blue);
+        }
+
+        .icon-gold {
+            background: #FFF4DE;
+            color: #B77A14;
+        }
+
+        .icon-teal {
+            background: #E2F5F3;
+            color: var(--admin-teal);
+        }
+
+        .icon-green {
+            background: #E5F5ED;
+            color: var(--admin-green);
+        }
+
+        .panel-heading h3 {
+            margin: 0;
+            font-family: 'Manrope', sans-serif;
+            font-size: 16px;
+            color: var(--admin-navy);
+            font-weight: 800;
+        }
+
+        .panel-heading p {
+            margin: 5px 0 0;
+            font-size: 11px;
+            color: var(--admin-muted);
+        }
+
+        /* FORMS */
+
+        .admin-form {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .admin-form label {
+            margin-top: 8px;
+            color: #34495B;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .admin-form input,
+        .admin-form textarea,
+        .admin-form select {
+            width: 100%;
+            border: 1px solid #D8E1E9;
+            border-radius: 8px;
+            padding: 12px 13px;
+            background: #FAFCFE;
+            color: var(--admin-text);
+            font-size: 13px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .admin-form textarea {
+            resize: vertical;
+            min-height: 105px;
+            line-height: 1.6;
+        }
+
+        .admin-form input:focus,
+        .admin-form textarea:focus,
+        .admin-form select:focus {
+            border-color: var(--admin-teal);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(7,138,140,0.10);
+        }
+
+        .admin-form input::placeholder,
+        .admin-form textarea::placeholder {
+            color: #A0ACB7;
+        }
+
+        /* BUTTONS */
+
+        .admin-submit {
+            margin-top: 13px;
+            padding: 13px 18px;
+            border: none;
+            border-radius: 8px;
+            background: var(--admin-navy);
+            color: white;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .admin-submit:hover {
+            background: var(--admin-teal);
+            transform: translateY(-1px);
+        }
+
+        /* MANAGEMENT PANELS */
+
+        .management-panel {
+            background: white;
+            border: 1px solid var(--admin-border);
+            border-radius: 14px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(16,42,67,0.035);
+            min-width: 0;
+            scroll-margin-top: 25px;
+        }
+
+        .management-panel h3 {
+            margin: 0;
+            font-family: 'Manrope', sans-serif;
+            font-size: 16px;
+            color: var(--admin-navy);
+            font-weight: 800;
+        }
+
+        .management-description {
+            color: var(--admin-muted);
+            font-size: 12px;
+            margin: 7px 0 20px;
+        }
+
+        #admin-announcements,
+        #admin-opportunities {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .item-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 15px;
+            border: 1px solid var(--admin-border);
+            border-left: 4px solid var(--admin-teal);
+            border-radius: 8px;
+            background: #FAFCFE;
+        }
+
+        .item-row > div {
+            min-width: 0;
+        }
+
+        .item-row h3,
+        .item-row h4 {
+            margin: 0 0 6px;
+            color: var(--admin-navy);
+            font-size: 13px;
+        }
+
+        .item-row p {
+            margin: 0;
+            color: var(--admin-muted);
+            font-size: 11px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .danger-button {
+            flex-shrink: 0;
+            padding: 8px 11px;
+            border: 1px solid #F0CACA;
+            background: #FFF0F0;
+            color: var(--admin-red);
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .danger-button:hover {
+            background: var(--admin-red);
+            color: white;
+        }
+
+        /* STATUS MESSAGE */
+
+        .message {
+            padding: 13px 16px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-top: 20px;
+        }
+
+        /* FOOTER */
+
+        .admin-footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid var(--admin-border);
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            color: var(--admin-muted);
+            font-size: 11px;
+        }
+
+        .admin-footer strong {
+            color: var(--admin-navy);
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 1100px) {
+            .admin-main {
+                padding: 25px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 800px) {
+            .admin-sidebar {
+                width: 75px;
+                min-width: 75px;
+                padding: 20px 10px;
+            }
+
+            .admin-brand {
+                justify-content: center;
+                padding: 0 0 22px;
+            }
+
+            .admin-brand-text,
+            .sidebar-label,
+            .sidebar-nav a span:not(.nav-icon),
+            .sidebar-note,
+            .sidebar-signout span {
+                display: none;
+            }
+
+            .sidebar-nav a {
+                justify-content: center;
+                padding: 14px 8px;
+            }
+
+            .nav-icon {
+                font-size: 19px;
+            }
+
+            .sidebar-signout {
+                font-size: 0;
+            }
+
+            .sidebar-signout::after {
+                content: "↪";
+                font-size: 20px;
+            }
+
+            .admin-main {
+                width: calc(100% - 75px);
+                margin-left: 75px;
+            }
+
+            .admin-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .admin-main {
+                padding: 19px 14px 35px;
+            }
+
+            .admin-topbar {
+                align-items: flex-start;
+                margin-bottom: 22px;
+            }
+
+            .topbar-left h2 {
+                font-size: 18px;
+            }
+
+            .admin-status {
+                padding: 8px 10px;
+                font-size: 10px;
+            }
+
+            .admin-welcome {
+                padding: 25px 22px;
+                border-radius: 13px;
+            }
+
+            .admin-welcome h1 {
+                font-size: 24px;
+            }
+
+            .stats-grid {
+                gap: 10px;
+            }
+
+            .stat-card {
+                padding: 17px 14px;
+            }
+
+            .stat-card h2 {
+                font-size: 25px;
+            }
+
+            .stat-label {
+                font-size: 10px;
+            }
+
+            .section-heading h2 {
+                font-size: 18px;
+            }
+
+            .admin-panel,
+            .management-panel {
+                padding: 18px;
+            }
+
+            .item-row {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .admin-footer {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 350px) {
+            .admin-sidebar {
+                width: 60px;
+                min-width: 60px;
+            }
+
+            .admin-main {
+                width: calc(100% - 60px);
+                margin-left: 60px;
+                padding: 15px 10px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .admin-status {
+                display: none;
+            }
+        }
+    </style>
 </head>
 
-<body class="admin-page">
+<body>
 
 <div class="admin-layout">
 
@@ -21,95 +808,58 @@
     <aside class="admin-sidebar">
 
         <a href="index.html" class="admin-brand">
-            <span class="brand-mark">AEB</span>
+            <span class="admin-brand-mark">AEB</span>
 
-            <span>
-                <strong>AEBSA</strong>
-                <small>ADMINISTRATION</small>
+            <span class="admin-brand-text">
+                <strong>AEBSA HUB</strong>
+                <span>Administration Centre</span>
             </span>
         </a>
 
-        <div class="admin-profile">
-            <div class="admin-avatar">A</div>
+        <div class="sidebar-label">MAIN MENU</div>
 
-            <div>
-                <strong>Administrator</strong>
-                <small>Full Access</small>
-            </div>
-        </div>
+        <nav class="sidebar-nav">
 
-        <nav class="admin-navigation">
-
-            <span class="nav-label">WORKSPACE</span>
-
-            <a href="#overview" class="admin-nav-link active">
-                <span>▦</span> Overview
+            <a href="#overview" class="active">
+                <span class="nav-icon">▦</span>
+                <span>Dashboard Overview</span>
             </a>
 
-            <span class="nav-label">CONTENT MANAGEMENT</span>
-
-            <a href="#announcements" class="admin-nav-link">
-                <span>◉</span> Announcements
+            <a href="#publishing">
+                <span class="nav-icon">✎</span>
+                <span>Publish Content</span>
             </a>
 
-            <a href="#opportunities" class="admin-nav-link">
-                <span>✧</span> Opportunities
+            <a href="#announcements-management">
+                <span class="nav-icon">◉</span>
+                <span>Announcements</span>
             </a>
 
-            <a href="#past-questions" class="admin-nav-link">
-                <span>▤</span> Past Questions
-            </a>
-
-            <a href="#resources" class="admin-nav-link">
-                <span>▣</span> Academic Resources
-            </a>
-
-            <a href="#gallery" class="admin-nav-link">
-                <span>▧</span> Media & Gallery
-            </a>
-
-            <a href="#events" class="admin-nav-link">
-                <span>◷</span> Events
-            </a>
-
-            <span class="nav-label">DEPARTMENT MANAGEMENT</span>
-
-            <a href="#students" class="admin-nav-link">
-                <span>♙</span> Students
-            </a>
-
-            <a href="#executives" class="admin-nav-link">
-                <span>♟</span> AEBSA Executives
-            </a>
-
-            <a href="#staff" class="admin-nav-link">
-                <span>♜</span> Staff & Lecturers
-            </a>
-
-            <a href="#department" class="admin-nav-link">
-                <span>⌂</span> Department Information
-            </a>
-
-            <span class="nav-label">SYSTEM</span>
-
-            <a href="#website-settings" class="admin-nav-link">
-                <span>⚙</span> Website Settings
-            </a>
-
-            <a href="#activity" class="admin-nav-link">
-                <span>◷</span> Activity Log
+            <a href="#opportunities-management">
+                <span class="nav-icon">◇</span>
+                <span>Opportunities</span>
             </a>
 
         </nav>
 
+        <div class="sidebar-label">ACCOUNT</div>
+
+        <nav class="sidebar-nav">
+            <a href="index.html">
+                <span class="nav-icon">⌂</span>
+                <span>Visit Website</span>
+            </a>
+        </nav>
+
         <div class="sidebar-bottom">
 
-            <a href="index.html" class="admin-nav-link">
-                <span>↗</span> View Website
-            </a>
+            <div class="sidebar-note">
+                <strong>ADMIN ACCESS</strong>
+                <p>You are in the AEBSA Digital Hub administration area.</p>
+            </div>
 
-            <button id="logout-button" class="sidebar-logout">
-                <span>⇥</span> Sign Out
+            <button class="sidebar-signout" id="logout-button">
+                <span>Sign Out</span>
             </button>
 
         </div>
@@ -117,157 +867,144 @@
     </aside>
 
 
-    <!-- MAIN WORKSPACE -->
+    <!-- MAIN CONTENT -->
 
     <main class="admin-main">
 
+        <!-- TOP BAR -->
+
         <header class="admin-topbar">
 
-            <div>
-                <span class="eyebrow">AEBSA DIGITAL HUB</span>
-                <h2>Administration Centre</h2>
+            <div class="topbar-left">
+                <small>AEBSA DIGITAL HUB</small>
+                <h2>Administrator Dashboard</h2>
             </div>
 
-            <div class="admin-top-actions">
-                <span class="admin-status">
-                    <i></i> Administration Mode
-                </span>
+            <div class="admin-status">
+                <span class="status-dot"></span>
+                Administrator Area
             </div>
 
         </header>
 
 
-        <div class="admin-content">
+        <!-- WELCOME -->
 
-            <!-- OVERVIEW -->
+        <section class="admin-welcome" id="overview">
 
-            <section id="overview" class="admin-section">
+            <div class="welcome-content">
 
-                <div class="admin-welcome">
+                <span class="welcome-tag">ADMINISTRATION CENTRE</span>
 
-                    <div>
-                        <span class="eyebrow">ADMINISTRATOR WORKSPACE</span>
+                <h1>Welcome, Administrator.</h1>
 
-                        <h1>Welcome to your control centre.</h1>
+                <p>
+                    Manage departmental announcements, opportunities and
+                    digital content from one organised workspace.
+                </p>
 
-                        <p>
-                            Manage departmental content, academic resources,
-                            student information and the AEBSA digital platform.
-                        </p>
+            </div>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+
+        <div class="section-heading">
+
+            <div>
+                <small>AT A GLANCE</small>
+                <h2>Dashboard Overview</h2>
+                <p>A quick summary of activity on the platform.</p>
+            </div>
+
+        </div>
+
+
+        <section class="stats-grid">
+
+            <article class="stat-card">
+                <span class="stat-label">Registered Students</span>
+                <h2 id="student-count">—</h2>
+            </article>
+
+            <article class="stat-card">
+                <span class="stat-label">Announcements</span>
+                <h2 id="announcement-count">—</h2>
+            </article>
+
+            <article class="stat-card">
+                <span class="stat-label">Academic Resources</span>
+                <h2 id="resource-count">—</h2>
+            </article>
+
+            <article class="stat-card">
+                <span class="stat-label">Opportunities</span>
+                <h2 id="opportunity-count">—</h2>
+            </article>
+
+        </section>
+
+
+        <!-- PUBLISHING -->
+
+        <section id="publishing">
+
+            <div class="section-heading">
+
+                <div>
+                    <small>CONTENT MANAGEMENT</small>
+                    <h2>Publish New Content</h2>
+                    <p>Create and share important information with the department.</p>
+                </div>
+
+            </div>
+
+
+            <div class="admin-grid">
+
+                <!-- ANNOUNCEMENT FORM -->
+
+                <section class="admin-panel">
+
+                    <div class="panel-heading">
+
+                        <div class="panel-icon icon-blue">📢</div>
+
+                        <div>
+                            <h3>New Announcement</h3>
+                            <p>Share notices and important updates.</p>
+                        </div>
+
                     </div>
 
-                    <div class="welcome-badge">
-                        AEBSA
-                    </div>
+                    <form id="announcement-form" class="admin-form">
 
-                </div>
+                        <label for="announcement-title">
+                            Announcement Title
+                        </label>
 
+                        <input
+                            type="text"
+                            id="announcement-title"
+                            placeholder="Enter announcement title"
+                            required
+                        >
 
-                <div class="admin-stats-grid">
+                        <label for="announcement-body">
+                            Announcement Details
+                        </label>
 
-                    <article class="admin-stat-card">
-                        <span>Registered Students</span>
-                        <h2 id="student-count">—</h2>
-                        <small>Student accounts</small>
-                    </article>
+                        <textarea
+                            id="announcement-body"
+                            rows="5"
+                            placeholder="Write the announcement here..."
+                            required
+                        ></textarea>
 
-                    <article class="admin-stat-card">
-                        <span>Announcements</span>
-                        <h2 id="announcement-count">—</h2>
-                        <small>Published updates</small>
-                    </article>
-
-                    <article class="admin-stat-card">
-                        <span>Academic Resources</span>
-                        <h2 id="resource-count">—</h2>
-                        <small>Uploaded documents</small>
-                    </article>
-
-                    <article class="admin-stat-card">
-                        <span>Opportunities</span>
-                        <h2 id="opportunity-count">—</h2>
-                        <small>Available opportunities</small>
-                    </article>
-
-                </div>
-
-
-                <div class="admin-section-heading">
-                    <div>
-                        <span class="eyebrow">QUICK ACTIONS</span>
-                        <h2>Manage your platform</h2>
-                    </div>
-                </div>
-
-
-                <div class="admin-quick-grid">
-
-                    <a href="#announcements" class="quick-action">
-                        <span>◉</span>
-                        <strong>Post Announcement</strong>
-                        <small>Share departmental updates</small>
-                    </a>
-
-                    <a href="#past-questions" class="quick-action">
-                        <span>▤</span>
-                        <strong>Upload Past Questions</strong>
-                        <small>Add examination materials</small>
-                    </a>
-
-                    <a href="#resources" class="quick-action">
-                        <span>▣</span>
-                        <strong>Upload Resources</strong>
-                        <small>Share academic documents</small>
-                    </a>
-
-                    <a href="#gallery" class="quick-action">
-                        <span>▧</span>
-                        <strong>Add Pictures</strong>
-                        <small>Update the media gallery</small>
-                    </a>
-
-                    <a href="#events" class="quick-action">
-                        <span>◷</span>
-                        <strong>Create Event</strong>
-                        <small>Publish upcoming events</small>
-                    </a>
-
-                    <a href="#opportunities" class="quick-action">
-                        <span>✧</span>
-                        <strong>Add Opportunity</strong>
-                        <small>Share scholarships and internships</small>
-                    </a>
-
-                </div>
-
-            </section>
-
-
-            <!-- ANNOUNCEMENTS -->
-
-            <section id="announcements" class="admin-section">
-
-                <div class="admin-section-heading">
-                    <div>
-                        <span class="eyebrow">COMMUNICATION</span>
-                        <h2>Announcements</h2>
-                        <p>Publish and manage departmental updates.</p>
-                    </div>
-                </div>
-
-                <div class="admin-panel">
-
-                    <h3>Publish Announcement</h3>
-
-                    <form id="announcement-form">
-
-                        <label for="announcement-title">Announcement Title</label>
-                        <input id="announcement-title" type="text" required>
-
-                        <label for="announcement-body">Announcement Details</label>
-                        <textarea id="announcement-body" rows="5" required></textarea>
-
-                        <label for="announcement-audience">Audience</label>
+                        <label for="announcement-audience">
+                            Target Audience
+                        </label>
 
                         <select id="announcement-audience">
                             <option value="all">Everyone</option>
@@ -275,46 +1012,49 @@
                             <option value="lecturers">Lecturers</option>
                         </select>
 
-                        <button class="btn btn-primary" type="submit">
-                            Publish Announcement
+                        <button class="admin-submit" type="submit">
+                            Publish Announcement →
                         </button>
 
                     </form>
 
-                </div>
-
-                <div class="admin-panel">
-                    <h3>Published Announcements</h3>
-                    <div id="admin-announcements"></div>
-                </div>
-
-            </section>
+                </section>
 
 
-            <!-- OPPORTUNITIES -->
+                <!-- OPPORTUNITY FORM -->
 
-            <section id="opportunities" class="admin-section">
+                <section class="admin-panel">
 
-                <div class="admin-section-heading">
-                    <div>
-                        <span class="eyebrow">CAREER & DEVELOPMENT</span>
-                        <h2>Opportunities</h2>
-                        <p>Share scholarships, internships, competitions and programmes.</p>
+                    <div class="panel-heading">
+
+                        <div class="panel-icon icon-gold">✦</div>
+
+                        <div>
+                            <h3>New Opportunity</h3>
+                            <p>Share scholarships, internships and openings.</p>
+                        </div>
+
                     </div>
-                </div>
 
-                <div class="admin-panel">
+                    <form id="opportunity-form" class="admin-form">
 
-                    <h3>Add an Opportunity</h3>
+                        <label for="opportunity-title">
+                            Opportunity Title
+                        </label>
 
-                    <form id="opportunity-form">
+                        <input
+                            type="text"
+                            id="opportunity-title"
+                            placeholder="Enter opportunity title"
+                            required
+                        >
 
-                        <label for="opportunity-title">Opportunity Title</label>
-                        <input id="opportunity-title" required>
-
-                        <label for="opportunity-category">Category</label>
+                        <label for="opportunity-category">
+                            Category
+                        </label>
 
                         <select id="opportunity-category" required>
+
                             <option value="">Select Category</option>
                             <option value="Scholarship">Scholarship</option>
                             <option value="Internship">Internship</option>
@@ -324,523 +1064,129 @@
                             <option value="Volunteering">Volunteering</option>
                             <option value="Graduate Opportunity">Graduate Opportunity</option>
                             <option value="Other">Other</option>
+
                         </select>
 
-                        <label for="opportunity-description">Description</label>
-                        <textarea id="opportunity-description" rows="4" required></textarea>
+                        <label for="opportunity-description">
+                            Description
+                        </label>
 
-                        <label for="opportunity-link">Application Link</label>
-                        <input type="url" id="opportunity-link">
-
-                        <button class="btn btn-primary" type="submit">
-                            Add Opportunity
-                        </button>
-
-                    </form>
-
-                </div>
-
-                <div class="admin-panel">
-                    <h3>Manage Opportunities</h3>
-                    <div id="admin-opportunities"></div>
-                </div>
-
-            </section>
-
-
-            <!-- PAST QUESTIONS -->
-
-            <section id="past-questions" class="admin-section">
-
-                <div class="admin-section-heading">
-                    <div>
-                        <span class="eyebrow">ACADEMIC ARCHIVE</span>
-                        <h2>Past Questions</h2>
-                        <p>Build a searchable examination archive for AEB students.</p>
-                    </div>
-                </div>
-
-                <div class="admin-panel">
-
-                    <h3>Upload Past Questions</h3>
-
-                    <form id="past-question-form">
-
-                        <label for="pq-course-code">Course Code</label>
-                        <input id="pq-course-code" placeholder="e.g. AEB 401" required>
-
-                        <label for="pq-course-title">Course Title</label>
-                        <input id="pq-course-title" required>
-
-                        <label for="pq-level">Level</label>
-
-                        <select id="pq-level" required>
-                            <option value="">Select Level</option>
-                            <option value="100">100 Level</option>
-                            <option value="200">200 Level</option>
-                            <option value="300">300 Level</option>
-                            <option value="400">400 Level</option>
-                        </select>
-
-                        <label for="pq-semester">Semester</label>
-
-                        <select id="pq-semester" required>
-                            <option value="">Select Semester</option>
-                            <option value="First Semester">First Semester</option>
-                            <option value="Second Semester">Second Semester</option>
-                        </select>
-
-                        <label for="pq-session">Academic Session</label>
-                        <input id="pq-session" placeholder="e.g. 2025/2026" required>
-
-                        <label for="pq-file">Past Question PDF</label>
-                        <input id="pq-file" type="file" accept=".pdf,application/pdf" required>
-
-                        <button type="submit" class="btn btn-primary">
-                            Upload Past Question
-                        </button>
-
-                    </form>
-
-                </div>
-
-                <div class="admin-panel">
-                    <h3>Uploaded Past Questions</h3>
-                    <div id="admin-past-questions"></div>
-                </div>
-
-            </section>
-
-
-            <!-- ACADEMIC RESOURCES -->
-
-            <section id="resources" class="admin-section">
-
-                <div class="admin-section-heading">
-                    <div>
-                        <span class="eyebrow">LEARNING MATERIALS</span>
-                        <h2>Academic Resources</h2>
-                        <p>Manage lecture notes, handouts, practical guides and other documents.</p>
-                    </div>
-                </div>
-
-                <div class="admin-panel">
-
-                    <h3>Upload Academic Resource</h3>
-
-                    <form id="resource-form">
-
-                        <label for="resource-title">Document Title</label>
-                        <input id="resource-title" required>
-
-                        <label for="resource-description">Description</label>
-                        <textarea id="resource-description" rows="3"></textarea>
-
-                        <label for="resource-category">Resource Category</label>
-
-                        <select id="resource-category" required>
-                            <option value="">Select Category</option>
-                            <option value="Lecture Notes">Lecture Notes</option>
-                            <option value="Handouts">Handouts</option>
-                            <option value="Practical Guides">Practical Guides</option>
-                            <option value="Course Materials">Course Materials</option>
-                            <option value="Research Materials">Research Materials</option>
-                            <option value="Other">Other</option>
-                        </select>
-
-                        <label for="resource-file">Select PDF</label>
-                        <input id="resource-file" type="file" accept=".pdf,application/pdf" required>
-
-                        <button type="submit" class="btn btn-primary">
-                            Upload Resource
-                        </button>
-
-                    </form>
-
-                </div>
-
-                <div class="admin-panel">
-                    <h3>Uploaded Resources</h3>
-                    <div id="admin-resources"></div>
-                </div>
-
-            </section>
-
-
-            <!-- MEDIA GALLERY -->
-
-            <section id="gallery" class="admin-section">
-
-                <div class="admin-section-heading">
-                    <div>
-                        <span class="eyebrow">DEPARTMENTAL MEDIA</span>
-                        <h2>Media & Gallery</h2>
-                        <p>Manage departmental pictures, event photographs and banners.</p>
-                    </div>
-                </div>
-
-                <div class="admin-panel">
-
-                    <h3>Upload Pictures</h3>
-
-                    <form id="gallery-form">
-
-                        <label for="gallery-title">Picture Title</label>
-                        <input id="gallery-title" required>
-
-                        <label for="gallery-description">Caption</label>
-                        <textarea id="gallery-description" rows="3"></textarea>
-
-                        <label for="gallery-category">Gallery Category</label>
-
-                        <select id="gallery-category" required>
-                            <option value="">Select Category</option>
-                            <option value="AEBSA Week">AEBSA Week</option>
-                            <option value="Departmental Events">Departmental Events</option>
-                            <option value="Field Trips">Field Trips</option>
-                            <option value="Academic Activities">Academic Activities</option>
-                            <option value="Executives">Executives</option>
-                            <option value="General">General</option>
-                        </select>
-
-                        <label for="gallery-file">Select Pictures</label>
-                        <input
-                            id="gallery-file"
-                            type="file"
-                            accept="image/jpeg,image/png,image/webp"
-                            multiple
+                        <textarea
+                            id="opportunity-description"
+                            rows="4"
+                            placeholder="Describe this opportunity..."
                             required
+                        ></textarea>
+
+                        <label for="opportunity-link">
+                            Application Link
+                        </label>
+
+                        <input
+                            type="url"
+                            id="opportunity-link"
+                            placeholder="https://example.com"
                         >
 
-                        <button type="submit" class="btn btn-primary">
-                            Upload Pictures
+                        <button class="admin-submit" type="submit">
+                            Add Opportunity →
                         </button>
 
                     </form>
 
+                </section>
+
+            </div>
+
+        </section>
+
+
+        <!-- EXISTING CONTENT MANAGEMENT -->
+
+        <section id="content-management">
+
+            <div class="section-heading">
+
+                <div>
+                    <small>MANAGE PUBLISHED CONTENT</small>
+                    <h2>Content Management</h2>
+                    <p>Review and manage content already published on the platform.</p>
                 </div>
 
-                <div class="admin-panel">
-                    <h3>Manage Gallery</h3>
-                    <div id="admin-gallery"></div>
-                </div>
+            </div>
 
-            </section>
 
+            <div class="admin-grid">
 
-            <!-- EVENTS -->
+                <section
+                    class="management-panel"
+                    id="announcements-management"
+                >
 
-            <section id="events" class="admin-section">
+                    <div class="panel-heading">
 
-                <div class="admin-section-heading">
-                    <div>
-                        <span class="eyebrow">DEPARTMENTAL CALENDAR</span>
-                        <h2>Events & Programmes</h2>
-                        <p>Publish seminars, conferences, departmental activities and important dates.</p>
-                    </div>
-                </div>
+                        <div class="panel-icon icon-teal">📋</div>
 
-                <div class="admin-panel">
+                        <div>
+                            <h3>Manage Announcements</h3>
+                            <p>View and remove published announcements.</p>
+                        </div>
 
-                    <h3>Create Event</h3>
-
-                    <form id="event-form">
-
-                        <label for="event-title">Event Title</label>
-                        <input id="event-title" required>
-
-                        <label for="event-description">Event Description</label>
-                        <textarea id="event-description" rows="4" required></textarea>
-
-                        <label for="event-date">Event Date</label>
-                        <input id="event-date" type="date" required>
-
-                        <label for="event-location">Venue</label>
-                        <input id="event-location">
-
-                        <label for="event-image">Event Poster</label>
-                        <input id="event-image" type="file" accept="image/jpeg,image/png,image/webp">
-
-                        <button type="submit" class="btn btn-primary">
-                            Publish Event
-                        </button>
-
-                    </form>
-
-                </div>
-
-                <div class="admin-panel">
-                    <h3>Manage Events</h3>
-                    <div id="admin-events"></div>
-                </div>
-
-            </section>
-
-
-            <!-- STUDENTS -->
-
-            <section id="students" class="admin-section">
-
-                <div class="admin-section-heading">
-                    <div>
-                        <span class="eyebrow">STUDENT RECORDS</span>
-                        <h2>Student Management</h2>
-                        <p>View registered accounts and manage student access.</p>
-                    </div>
-                </div>
-
-                <div class="admin-panel">
-
-                    <h3>Registered Students</h3>
-
-                    <input
-                        type="search"
-                        id="student-search"
-                        placeholder="Search by name, email or matric number..."
-                    >
-
-                    <div id="admin-students"></div>
-
-                </div>
-
-            </section>
-
-
-            <!-- EXECUTIVES -->
-
-            <section id="executives" class="admin-section">
-
-                <div class="admin-section-heading">
-                    <div>
-                        <span class="eyebrow">STUDENT LEADERSHIP</span>
-                        <h2>AEBSA Executives</h2>
-                        <p>Manage the association's executive information.</p>
-                    </div>
-                </div>
-
-                <div class="admin-panel">
-
-                    <h3>Add Executive</h3>
-
-                    <form id="executive-form">
-
-                        <label for="executive-name">Full Name</label>
-                        <input id="executive-name" required>
-
-                        <label for="executive-position">Position</label>
-
-                        <select id="executive-position" required>
-                            <option value="">Select Position</option>
-                            <option value="President">President</option>
-                            <option value="Vice President">Vice President</option>
-                            <option value="Secretary General">Secretary General</option>
-                            <option value="Financial Secretary">Financial Secretary</option>
-                            <option value="Treasurer">Treasurer</option>
-                            <option value="Director of Socials">Director of Socials</option>
-                            <option value="Welfare Director">Welfare Director</option>
-                            <option value="Speaker">Speaker</option>
-                            <option value="Other">Other</option>
-                        </select>
-
-                        <label for="executive-level">Level</label>
-                        <input id="executive-level" placeholder="e.g. 400 Level">
-
-                        <label for="executive-photo">Profile Picture</label>
-                        <input id="executive-photo" type="file" accept="image/jpeg,image/png,image/webp">
-
-                        <label for="executive-bio">Short Biography</label>
-                        <textarea id="executive-bio" rows="3"></textarea>
-
-                        <button type="submit" class="btn btn-primary">
-                            Add Executive
-                        </button>
-
-                    </form>
-
-                </div>
-
-                <div class="admin-panel">
-                    <h3>Current Executives</h3>
-                    <div id="admin-executives"></div>
-                </div>
-
-            </section>
-
-
-            <!-- STAFF -->
-
-            <section id="staff" class="admin-section">
-
-                <div class="admin-section-heading">
-                    <div>
-                        <span class="eyebrow">DEPARTMENTAL DIRECTORY</span>
-                        <h2>Staff & Lecturers</h2>
-                        <p>Manage departmental staff profiles and information.</p>
-                    </div>
-                </div>
-
-                <div class="admin-panel">
-
-                    <h3>Add Staff Profile</h3>
-
-                    <form id="staff-form">
-
-                        <label for="staff-name">Full Name</label>
-                        <input id="staff-name" required>
-
-                        <label for="staff-position">Position / Designation</label>
-                        <input id="staff-position" required>
-
-                        <label for="staff-unit">Specialisation / Unit</label>
-                        <input id="staff-unit">
-
-                        <label for="staff-photo">Profile Picture</label>
-                        <input id="staff-photo" type="file" accept="image/jpeg,image/png,image/webp">
-
-                        <label for="staff-bio">Biography</label>
-                        <textarea id="staff-bio" rows="4"></textarea>
-
-                        <button type="submit" class="btn btn-primary">
-                            Add Staff Profile
-                        </button>
-
-                    </form>
-
-                </div>
-
-                <div class="admin-panel">
-                    <h3>Staff Directory</h3>
-                    <div id="admin-staff"></div>
-                </div>
-
-            </section>
-
-
-            <!-- DEPARTMENT INFORMATION -->
-
-            <section id="department" class="admin-section">
-
-                <div class="admin-section-heading">
-                    <div>
-                        <span class="eyebrow">DEPARTMENT PROFILE</span>
-                        <h2>Department Information</h2>
-                        <p>Manage the information students see about the department.</p>
-                    </div>
-                </div>
-
-                <div class="admin-panel">
-
-                    <h3>Update Department Information</h3>
-
-                    <form id="department-form">
-
-                        <label for="department-name">Department Name</label>
-                        <input id="department-name" value="Animal and Environmental Biology">
-
-                        <label for="department-description">Department Description</label>
-                        <textarea id="department-description" rows="5"></textarea>
-
-                        <label for="department-hod">Head of Department</label>
-                        <input id="department-hod">
-
-                        <label for="department-advisor">Staff Adviser</label>
-                        <input id="department-advisor">
-
-                        <label for="department-contact">Official Contact Email</label>
-                        <input id="department-contact" type="email">
-
-                        <button type="submit" class="btn btn-primary">
-                            Save Department Information
-                        </button>
-
-                    </form>
-
-                </div>
-
-            </section>
-
-
-            <!-- WEBSITE SETTINGS -->
-
-            <section id="website-settings" class="admin-section">
-
-                <div class="admin-section-heading">
-                    <div>
-                        <span class="eyebrow">PLATFORM CONFIGURATION</span>
-                        <h2>Website Settings</h2>
-                        <p>Control key content and presentation on the public website.</p>
-                    </div>
-                </div>
-
-                <div class="admin-panel">
-
-                    <h3>Homepage Settings</h3>
-
-                    <form id="website-settings-form">
-
-                        <label for="site-welcome-title">Homepage Welcome Heading</label>
-                        <input id="site-welcome-title">
-
-                        <label for="site-welcome-message">Welcome Message</label>
-                        <textarea id="site-welcome-message" rows="4"></textarea>
-
-                        <label for="site-contact-email">Website Contact Email</label>
-                        <input id="site-contact-email" type="email">
-
-                        <label for="site-contact-phone">Contact Phone Number</label>
-                        <input id="site-contact-phone" type="tel">
-
-                        <label for="site-banner">Homepage Banner Image</label>
-                        <input id="site-banner" type="file" accept="image/jpeg,image/png,image/webp">
-
-                        <button type="submit" class="btn btn-primary">
-                            Save Website Settings
-                        </button>
-
-                    </form>
-
-                </div>
-
-            </section>
-
-
-            <!-- ACTIVITY LOG -->
-
-            <section id="activity" class="admin-section">
-
-                <div class="admin-section-heading">
-                    <div>
-                        <span class="eyebrow">SYSTEM MONITORING</span>
-                        <h2>Activity Log</h2>
-                        <p>Review important actions performed within the administration centre.</p>
-                    </div>
-                </div>
-
-                <div class="admin-panel">
-
-                    <h3>Recent Administrative Activities</h3>
-
-                    <div id="admin-activity-log">
-                        <p>Activity records will appear here once logging is connected.</p>
                     </div>
 
-                </div>
+                    <div id="admin-announcements"></div>
 
-            </section>
+                </section>
 
 
-            <!-- SYSTEM MESSAGE -->
+                <section
+                    class="management-panel"
+                    id="opportunities-management"
+                >
 
-            <div id="admin-message" class="message" role="status" aria-live="polite"></div>
+                    <div class="panel-heading">
 
-        </div>
+                        <div class="panel-icon icon-green">💼</div>
+
+                        <div>
+                            <h3>Manage Opportunities</h3>
+                            <p>View and remove published opportunities.</p>
+                        </div>
+
+                    </div>
+
+                    <div id="admin-opportunities"></div>
+
+                </section>
+
+            </div>
+
+        </section>
+
+
+        <!-- NOTIFICATIONS -->
+
+        <p id="admin-message" class="message"></p>
+
+
+        <!-- FOOTER -->
+
+        <footer class="admin-footer">
+
+            <span>
+                <strong>AEBSA Digital Hub</strong> · Administration Centre
+            </span>
+
+            <span>Built for the AEBSA community.</span>
+
+        </footer>
 
     </main>
 
 </div>
 
 
-<script type="module" src="./js/admin.js"></script>
+<script type="module" src="js/admin.js"></script>
 
 </body>
 </html>
