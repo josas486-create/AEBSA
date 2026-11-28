@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Portal | AEBSA Digital Hub</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+<header class="dashboard-header">
+    <div class="container nav-container">
+        <a href="index.html" class="brand">
+            <span class="brand-mark">AEB</span>
+            <strong>STUDENT PORTAL</strong>
+        </a>
+
+        <button id="logout-button" class="btn btn-outline">Sign Out</button>
+    </div>
+</header>
+
+<main class="dashboard container">
+
+    <div class="welcome-heading">
+        <span class="eyebrow">STUDENT SPACE</span>
+        <h1>Hello, <span id="user-name">Student</span></h1>
+        <p>Welcome to your AEBSA student portal.</p>
+    </div>
+
+    <div class="stats-grid">
+        <article class="stat-card">
+            <span>My Level</span>
+            <h2 id="student-level">—</h2>
+        </article>
+
+        <article class="stat-card">
+            <span>My Attendance</span>
+            <h2 id="attendance-count">—</h2>
+        </article>
+    </div>
+
+    <section class="panel">
+        <h2>Departmental Announcements</h2>
+        <div id="student-announcements"></div>
+    </section>
+
+    <section class="panel">
+        <h2>Academic Resources</h2>
+
+        <div class="filter-row">
+            <input id="resource-search" type="search" placeholder="Search materials...">
+
+            <select id="resource-type-filter">
+                <option value="">All Materials</option>
+                <option value="Lecture Note">Lecture Notes</option>
+                <option value="Assignment">Assignments</option>
+                <option value="Practical Guide">Practical Guides</option>
+                <option value="Past Question">Past Questions</option>
+            </select>
+        </div>
+
+        <div id="student-resources"></div>
+    </section>
+
+    <section class="panel">
+        <h2>Opportunities</h2>
+        <div id="student-opportunities"></div>
+    </section>
+
+    <section class="panel">
+        <h2>My Attendance Records</h2>
+        <div id="student-attendance"></div>
+    </section>
+
+    <p id="student-message" class="message"></p>
+
+</main>
+
+<script type="module" src="js/student.js"></script>
+
+</body>
+</html>

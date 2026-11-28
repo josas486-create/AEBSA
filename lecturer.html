@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Lecturer Portal | AEBSA Digital Hub</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+<header class="dashboard-header">
+    <div class="container nav-container">
+        <a href="index.html" class="brand">
+            <span class="brand-mark">AEB</span>
+            <strong>LECTURER PORTAL</strong>
+        </a>
+
+        <button id="logout-button" class="btn btn-outline">Sign Out</button>
+    </div>
+</header>
+
+<main class="dashboard container">
+
+    <div class="welcome-heading">
+        <span class="eyebrow">LECTURER SPACE</span>
+        <h1>Welcome, <span id="user-name">Lecturer</span></h1>
+        <p>Manage your assigned courses and academic materials.</p>
+    </div>
+
+    <section class="panel">
+        <h2>My Assigned Courses</h2>
+        <div id="lecturer-courses">
+            Loading courses...
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Upload Academic Material</h2>
+
+        <form id="material-form">
+
+            <label for="material-course">Course</label>
+            <select id="material-course" required>
+                <option value="">Select Assigned Course</option>
+            </select>
+
+            <label for="material-title">Material Title</label>
+            <input id="material-title" required>
+
+            <label for="material-type">Material Type</label>
+            <select id="material-type" required>
+                <option value="Lecture Note">Lecture Note</option>
+                <option value="Assignment">Assignment</option>
+                <option value="Practical Guide">Practical Guide</option>
+                <option value="Reading Material">Reading Material</option>
+                <option value="Past Question">Past Question</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label for="material-file">Select File</label>
+            <input type="file" id="material-file" accept=".pdf,.doc,.docx,.ppt,.pptx" required>
+
+            <button class="btn btn-primary" type="submit">Upload Material</button>
+
+        </form>
+    </section>
+
+    <section class="panel">
+        <h2>Create Class Notice</h2>
+
+        <form id="class-notice-form">
+
+            <label for="notice-course">Course</label>
+            <select id="notice-course" required>
+                <option value="">Select Course</option>
+            </select>
+
+            <label for="notice-title">Notice Title</label>
+            <input id="notice-title" required>
+
+            <label for="notice-body">Notice Details</label>
+            <textarea id="notice-body" rows="4" required></textarea>
+
+            <button class="btn btn-primary" type="submit">Publish Notice</button>
+
+        </form>
+    </section>
+
+    <section class="panel">
+        <h2>My Uploaded Materials</h2>
+        <div id="lecturer-materials"></div>
+    </section>
+
+    <p id="lecturer-message" class="message"></p>
+
+</main>
+
+<script type="module" src="js/lecturer.js"></script>
+
+</body>
+</html>

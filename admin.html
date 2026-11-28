@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Portal | AEBSA Digital Hub</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+<header class="dashboard-header">
+    <div class="container nav-container">
+        <a href="index.html" class="brand">
+            <span class="brand-mark">AEB</span>
+            <strong>ADMIN PORTAL</strong>
+        </a>
+
+        <button class="btn btn-outline" id="logout-button">Sign Out</button>
+    </div>
+</header>
+
+<main class="dashboard container">
+
+    <div class="welcome-heading">
+        <span class="eyebrow">ADMINISTRATION</span>
+        <h1>Administrator Dashboard</h1>
+        <p>Manage departmental information and digital resources.</p>
+    </div>
+
+    <div class="stats-grid">
+        <article class="stat-card">
+            <span>Registered Students</span>
+            <h2 id="student-count">—</h2>
+        </article>
+
+        <article class="stat-card">
+            <span>Announcements</span>
+            <h2 id="announcement-count">—</h2>
+        </article>
+
+        <article class="stat-card">
+            <span>Resources</span>
+            <h2 id="resource-count">—</h2>
+        </article>
+
+        <article class="stat-card">
+            <span>Opportunities</span>
+            <h2 id="opportunity-count">—</h2>
+        </article>
+    </div>
+
+    <section class="panel">
+        <h2>Publish Announcement</h2>
+
+        <form id="announcement-form">
+
+            <label for="announcement-title">Announcement Title</label>
+            <input id="announcement-title" required>
+
+            <label for="announcement-body">Announcement Details</label>
+            <textarea id="announcement-body" rows="5" required></textarea>
+
+            <label for="announcement-audience">Audience</label>
+            <select id="announcement-audience">
+                <option value="all">Everyone</option>
+                <option value="students">Students</option>
+                <option value="lecturers">Lecturers</option>
+            </select>
+
+            <button class="btn btn-primary" type="submit">Publish Announcement</button>
+        </form>
+    </section>
+
+    <section class="panel">
+        <h2>Add an Opportunity</h2>
+
+        <form id="opportunity-form">
+
+            <label for="opportunity-title">Opportunity Title</label>
+            <input id="opportunity-title" required>
+
+            <label for="opportunity-category">Category</label>
+            <select id="opportunity-category" required>
+                <option value="">Select Category</option>
+                <option value="Scholarship">Scholarship</option>
+                <option value="Internship">Internship</option>
+                <option value="Conference">Conference</option>
+                <option value="Workshop">Workshop</option>
+                <option value="Competition">Competition</option>
+                <option value="Volunteering">Volunteering</option>
+                <option value="Graduate Opportunity">Graduate Opportunity</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label for="opportunity-description">Description</label>
+            <textarea id="opportunity-description" rows="4" required></textarea>
+
+            <label for="opportunity-link">Application Link</label>
+            <input type="url" id="opportunity-link">
+
+            <button class="btn btn-primary" type="submit">Add Opportunity</button>
+        </form>
+    </section>
+
+    <section class="panel">
+        <h2>Manage Announcements</h2>
+        <div id="admin-announcements"></div>
+    </section>
+
+    <section class="panel">
+        <h2>Manage Opportunities</h2>
+        <div id="admin-opportunities"></div>
+    </section>
+
+    <p id="admin-message" class="message"></p>
+
+</main>
+
+<script type="module" src="js/admin.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Course Rep Portal | AEBSA Digital Hub</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+<header class="dashboard-header">
+    <div class="container nav-container">
+        <a href="index.html" class="brand">
+            <span class="brand-mark">AEB</span>
+            <strong>COURSE REP PORTAL</strong>
+        </a>
+
+        <button id="logout-button" class="btn btn-outline">Sign Out</button>
+    </div>
+</header>
+
+<main class="dashboard container">
+
+    <div class="welcome-heading">
+        <span class="eyebrow">COURSE REPRESENTATIVE SPACE</span>
+        <h1>Course Rep Dashboard</h1>
+        <p>Manage attendance for courses assigned to you.</p>
+    </div>
+
+    <section class="panel">
+        <h2>My Assigned Courses</h2>
+        <div id="rep-courses">Loading courses...</div>
+    </section>
+
+    <section class="panel">
+        <h2>Open Attendance Session</h2>
+
+        <form id="attendance-form">
+
+            <label for="attendance-course">Course</label>
+            <select id="attendance-course" required>
+                <option value="">Select Assigned Course</option>
+            </select>
+
+            <label for="attendance-date">Date</label>
+            <input type="date" id="attendance-date" required>
+
+            <label for="attendance-start">Session Start Time</label>
+            <input type="datetime-local" id="attendance-start" required>
+
+            <label for="attendance-end">Session End Time</label>
+            <input type="datetime-local" id="attendance-end" required>
+
+            <button type="submit" class="btn btn-primary">
+                Open Attendance
+            </button>
+
+        </form>
+    </section>
+
+    <section class="panel">
+        <h2>Attendance Sessions</h2>
+        <div id="rep-sessions"></div>
+    </section>
+
+    <section class="panel">
+        <h2>Record Student Attendance</h2>
+
+        <form id="manual-attendance-form">
+
+            <label for="session-select">Attendance Session</label>
+            <select id="session-select" required>
+                <option value="">Select Session</option>
+            </select>
+
+            <label for="student-email">Student Email</label>
+            <input type="email" id="student-email" required>
+
+            <button type="submit" class="btn btn-primary">
+                Mark Attendance
+            </button>
+
+        </form>
+
+        <p class="form-note">
+            Attendance records are subject to the permissions
+            assigned to your account.
+        </p>
+    </section>
+
+    <p id="rep-message" class="message"></p>
+
+</main>
+
+<script type="module" src="js/course-rep.js"></script>
+
+</body>
+</html>
