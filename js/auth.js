@@ -18,6 +18,7 @@ if (
     !authMessage
 ) {
     console.error("Authentication page elements are missing.");
+
 } else {
 
     // DISPLAY MESSAGE
@@ -34,6 +35,7 @@ if (
 
     // SWITCH TO LOGIN
     loginTab.addEventListener("click", () => {
+
         loginForm.classList.remove("hidden");
         registerForm.classList.add("hidden");
 
@@ -45,6 +47,7 @@ if (
 
     // SWITCH TO REGISTRATION
     registerTab.addEventListener("click", () => {
+
         registerForm.classList.remove("hidden");
         loginForm.classList.add("hidden");
 
@@ -64,56 +67,81 @@ if (
             .maybeSingle();
 
         if (error) {
-            console.error("Role verification error:", error);
-            return null;
+
+            console.error("SUPABASE ROLE ERROR:", error);
+
+            throw new Error(
+                "We could not access your account permissions. Please contact the administrator."
+            );
         }
 
-        return data?.role || null;
+        if (!data) {
+
+            console.error(
+                "No role record found for user:",
+                userId
+            );
+
+            throw new Error(
+                "Your account has no assigned role. Please contact the administrator."
+            );
+        }
+
+        return data.role;
     }
 
     // REDIRECT USER BASED ON ROLE
     async function redirectUser(user) {
 
-        const role = await getUserRole(user.id);
+        try {
 
-        if (!role) {
-            showMessage(
-                "Your account role could not be verified. Contact the administrator."
-            );
+            if (!user || !user.id) {
+                throw new Error("Your login session could not be verified.");
+            }
 
-            await supabase.auth.signOut();
-            return;
-        }
+            const role = await getUserRole(user.id);
 
-        if (role === "admin") {
+            console.log("Verified account role:", role);
 
-            showMessage("Administrator login successful!", "success");
+            if (role === "admin") {
 
-            setTimeout(() => {
+                showMessage(
+                    "Administrator access confirmed. Redirecting...",
+                    "success"
+                );
+
                 window.location.replace("admin.html");
-            }, 800);
 
-        } else if (role === "executive") {
+            } else if (role === "executive") {
 
-            showMessage("Executive login successful!", "success");
+                showMessage(
+                    "Executive access confirmed. Redirecting...",
+                    "success"
+                );
 
-            setTimeout(() => {
                 window.location.replace("index.html");
-            }, 800);
 
-        } else if (role === "student") {
+            } else if (role === "student") {
 
-            showMessage("Welcome back!", "success");
+                showMessage(
+                    "Welcome! Redirecting to the Digital Hub...",
+                    "success"
+                );
 
-            setTimeout(() => {
                 window.location.replace("index.html");
-            }, 800);
 
-        } else {
+            } else {
 
-            showMessage("Your account has an invalid role.");
+                throw new Error(
+                    "Your account has an invalid role. Contact the administrator."
+                );
+            }
 
-            await supabase.auth.signOut();
+        } catch (error) {
+
+            console.error("ACCOUNT VERIFICATION FAILED:", error);
+
+            showMessage(error.message);
         }
     }
 
@@ -151,11 +179,17 @@ if (
                 throw error;
             }
 
+            if (!data.user) {
+                throw new Error(
+                    "Login succeeded, but no user account was returned."
+                );
+            }
+
             await redirectUser(data.user);
 
         } catch (error) {
 
-            console.error("Login error:", error);
+            console.error("LOGIN ERROR:", error);
 
             showMessage(
                 error.message || "Unable to sign in. Please try again."
@@ -207,7 +241,10 @@ if (
             !password
         ) {
 
-            showMessage("Please complete all registration fields.");
+            showMessage(
+                "Please complete all registration fields."
+            );
+
             return;
         }
 
@@ -242,33 +279,32 @@ if (
                     emailRedirectTo:
                         window.location.origin + "/login.html"
                 }
-
             });
 
             if (error) {
                 throw error;
             }
 
+            registerForm.reset();
+
             if (data.session) {
 
                 showMessage(
-                    "Account created successfully! You can now access the hub.",
+                    "Account created successfully. Please sign in.",
                     "success"
                 );
 
             } else {
 
                 showMessage(
-                    "Registration successful! Please check your email to confirm your account.",
+                    "Registration successful! Check your email to confirm your account.",
                     "success"
                 );
             }
 
-            registerForm.reset();
-
         } catch (error) {
 
-            console.error("Registration error:", error);
+            console.error("REGISTRATION ERROR:", error);
 
             showMessage(
                 error.message || "Registration failed. Please try again."
@@ -293,12 +329,13 @@ if (
             }
 
             if (data.session) {
+
                 await redirectUser(data.session.user);
             }
 
         } catch (error) {
 
-            console.error("Session verification error:", error);
+            console.error("SESSION ERROR:", error);
 
             showMessage(
                 "Unable to verify your session. Please sign in again."
@@ -306,7 +343,7 @@ if (
         }
     }
 
-    // INITIALISE AUTHENTICATION
+    // START AUTHENTICATION
     checkExistingSession();
 
 }
