@@ -1,0 +1,127 @@
+.institution-identity {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.institution-logo {
+    width: 47px;
+    height: 47px;
+    object-fit: contain;
+    background: #ffffff;
+    border: 1px solid #e9e1d4;
+    border-radius: 12px;
+    padding: 5px;
+}
+
+.identity-divider {
+    height: 38px;
+    width: 1px;
+    background: #dfd5c5;
+}
+
+.identity-copy .top-title {
+    font: 800 16px Manrope;
+    color: #142b45;
+}
+
+.hod-card {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  padding: 25px;
+  background: #142B45;
+  color: #fff;
+  border-radius: 18px;
+  margin: 20px 0 40px;
+}
+
+.hod-card img {
+  width: 150px;
+  height: 170px;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+.hod-card h3 {
+  margin: 8px 0;
+  font-size: 22px;
+}
+
+.hod-card p {
+  color: #DFCDA9;
+}
+
+.leader-message {
+  margin-top: 15px;
+}
+
+.executive-heading {
+  margin-top: 35px;
+}
+
+.executive-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.executive-card {
+  background: #fff;
+  border: 1px solid #e9e1d4;
+  border-radius: 15px;
+  overflow: hidden;
+  transition: transform 0.2s ease;
+}
+
+.executive-card:hover {
+  transform: translateY(-5px);
+}
+
+.executive-card img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+}
+
+.executive-info {
+  padding: 15px;
+}
+
+.executive-info h3 {
+  color: #142B45;
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+
+.executive-info p {
+  color: #9B7948;
+  font-size: 13px;
+}
+
+@media (max-width: 800px) {
+  .executive-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .hod-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hod-card img {
+    width: 100%;
+    height: 230px;
+  }
+
+  .executive-grid {
+    gap: 12px;
+  }
+
+  .executive-card img {
+    height: 180px;
+  }
+}
