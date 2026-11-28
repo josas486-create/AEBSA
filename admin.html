@@ -839,6 +839,11 @@
                 <span class="nav-icon">◇</span>
                 <span>Opportunities</span>
             </a>
+            
+            <a href="#seminar-management">
+                <span class="nav-icon">📚</span>
+                <span>Seminar Topics</span>
+            </a>
 
         </nav>
 
@@ -1162,6 +1167,142 @@
             </div>
 
         </section>
+        
+        <!-- SEMINAR TOPICS MANAGEMENT -->
+
+<section id="seminar-management">
+
+    <div class="section-heading">
+        <div>
+            <small>ACADEMIC MANAGEMENT</small>
+            <h2>Seminar Topics Repository</h2>
+            <p>Add and manage departmental seminar topics.</p>
+        </div>
+    </div>
+
+    <div class="admin-grid">
+
+        <section class="admin-panel">
+
+            <div class="panel-heading">
+
+                <div class="panel-icon icon-blue">📚</div>
+
+                <div>
+                    <h3>Add Seminar Topic</h3>
+                    <p>Enter the student's seminar information.</p>
+                </div>
+
+            </div>
+
+            <form id="seminar-form" class="admin-form">
+
+                <label for="seminar-title">Seminar Topic</label>
+                <input
+                    type="text"
+                    id="seminar-title"
+                    placeholder="Enter seminar topic"
+                    required
+                >
+
+                <label for="seminar-student">Student Name</label>
+                <input
+                    type="text"
+                    id="seminar-student"
+                    placeholder="Enter student's full name"
+                    required
+                >
+
+                <label for="seminar-matric">Matriculation Number</label>
+                <input
+                    type="text"
+                    id="seminar-matric"
+                    placeholder="Enter matriculation number"
+                >
+
+                <label for="seminar-level">Level</label>
+                <select id="seminar-level" required>
+                    <option value="">Select Level</option>
+                    <option value="100 Level">100 Level</option>
+                    <option value="200 Level">200 Level</option>
+                    <option value="300 Level">300 Level</option>
+                    <option value="400 Level">400 Level</option>
+                </select>
+
+                <label for="seminar-specialization">Area of Specialisation</label>
+                <select id="seminar-specialization" required>
+                    <option value="">Select Specialisation</option>
+                    <option value="Hydrobiology">Hydrobiology</option>
+                    <option value="Entomology">Entomology</option>
+                    <option value="Parasitology">Parasitology</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <label for="seminar-supervisor">Supervisor</label>
+                <input
+                    type="text"
+                    id="seminar-supervisor"
+                    placeholder="Enter supervisor's name"
+                >
+
+                <label for="seminar-session">Academic Session</label>
+                <input
+                    type="text"
+                    id="seminar-session"
+                    placeholder="e.g. 2026/2027"
+                    required
+                >
+
+                <label for="seminar-status">Presentation Status</label>
+                <select id="seminar-status">
+                    <option value="Approved">Approved</option>
+                    <option value="Ongoing">Ongoing</option>
+                    <option value="Presented">Presented</option>
+                </select>
+
+                <label for="seminar-abstract">Abstract / Description</label>
+                <textarea
+                    id="seminar-abstract"
+                    rows="4"
+                    placeholder="Enter a short description..."
+                ></textarea>
+
+                <label for="seminar-document">Seminar Document Link</label>
+                <input
+                    type="url"
+                    id="seminar-document"
+                    placeholder="Paste document link (optional)"
+                >
+
+                <button type="submit" class="admin-submit">
+                    Add Seminar Topic →
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <section class="management-panel">
+
+            <div class="panel-heading">
+
+                <div class="panel-icon icon-teal">📖</div>
+
+                <div>
+                    <h3>Published Seminar Topics</h3>
+                    <p>View topics already added to the repository.</p>
+                </div>
+
+            </div>
+
+            <div id="admin-seminars"></div>
+
+        </section>
+
+    </div>
+
+</section>
 
 
         <!-- NOTIFICATIONS -->
