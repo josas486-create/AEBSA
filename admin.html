@@ -1,125 +1,846 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Admin Portal | AEBSA Digital Hub</title>
+    <meta name="description" content="AEBSA Digital Hub Administration Centre">
 
-    <link rel="stylesheet" href="css/styles.css">
+    <title>Administration Centre | AEBSA Digital Hub</title>
+
+    <link rel="stylesheet" href="./css/styles.css?v=3">
 </head>
 
-<body>
+<body class="admin-page">
 
-<header class="dashboard-header">
-    <div class="container nav-container">
-        <a href="index.html" class="brand">
+<div class="admin-layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="admin-sidebar">
+
+        <a href="index.html" class="admin-brand">
             <span class="brand-mark">AEB</span>
-            <strong>ADMIN PORTAL</strong>
+
+            <span>
+                <strong>AEBSA</strong>
+                <small>ADMINISTRATION</small>
+            </span>
         </a>
 
-        <button class="btn btn-outline" id="logout-button">Sign Out</button>
-    </div>
-</header>
+        <div class="admin-profile">
+            <div class="admin-avatar">A</div>
 
-<main class="dashboard container">
+            <div>
+                <strong>Administrator</strong>
+                <small>Full Access</small>
+            </div>
+        </div>
 
-    <div class="welcome-heading">
-        <span class="eyebrow">ADMINISTRATION</span>
-        <h1>Administrator Dashboard</h1>
-        <p>Manage departmental information and digital resources.</p>
-    </div>
+        <nav class="admin-navigation">
 
-    <div class="stats-grid">
-        <article class="stat-card">
-            <span>Registered Students</span>
-            <h2 id="student-count">—</h2>
-        </article>
+            <span class="nav-label">WORKSPACE</span>
 
-        <article class="stat-card">
-            <span>Announcements</span>
-            <h2 id="announcement-count">—</h2>
-        </article>
+            <a href="#overview" class="admin-nav-link active">
+                <span>▦</span> Overview
+            </a>
 
-        <article class="stat-card">
-            <span>Resources</span>
-            <h2 id="resource-count">—</h2>
-        </article>
+            <span class="nav-label">CONTENT MANAGEMENT</span>
 
-        <article class="stat-card">
-            <span>Opportunities</span>
-            <h2 id="opportunity-count">—</h2>
-        </article>
-    </div>
+            <a href="#announcements" class="admin-nav-link">
+                <span>◉</span> Announcements
+            </a>
 
-    <section class="panel">
-        <h2>Publish Announcement</h2>
+            <a href="#opportunities" class="admin-nav-link">
+                <span>✧</span> Opportunities
+            </a>
 
-        <form id="announcement-form">
+            <a href="#past-questions" class="admin-nav-link">
+                <span>▤</span> Past Questions
+            </a>
 
-            <label for="announcement-title">Announcement Title</label>
-            <input id="announcement-title" required>
+            <a href="#resources" class="admin-nav-link">
+                <span>▣</span> Academic Resources
+            </a>
 
-            <label for="announcement-body">Announcement Details</label>
-            <textarea id="announcement-body" rows="5" required></textarea>
+            <a href="#gallery" class="admin-nav-link">
+                <span>▧</span> Media & Gallery
+            </a>
 
-            <label for="announcement-audience">Audience</label>
-            <select id="announcement-audience">
-                <option value="all">Everyone</option>
-                <option value="students">Students</option>
-                <option value="lecturers">Lecturers</option>
-            </select>
+            <a href="#events" class="admin-nav-link">
+                <span>◷</span> Events
+            </a>
 
-            <button class="btn btn-primary" type="submit">Publish Announcement</button>
-        </form>
-    </section>
+            <span class="nav-label">DEPARTMENT MANAGEMENT</span>
 
-    <section class="panel">
-        <h2>Add an Opportunity</h2>
+            <a href="#students" class="admin-nav-link">
+                <span>♙</span> Students
+            </a>
 
-        <form id="opportunity-form">
+            <a href="#executives" class="admin-nav-link">
+                <span>♟</span> AEBSA Executives
+            </a>
 
-            <label for="opportunity-title">Opportunity Title</label>
-            <input id="opportunity-title" required>
+            <a href="#staff" class="admin-nav-link">
+                <span>♜</span> Staff & Lecturers
+            </a>
 
-            <label for="opportunity-category">Category</label>
-            <select id="opportunity-category" required>
-                <option value="">Select Category</option>
-                <option value="Scholarship">Scholarship</option>
-                <option value="Internship">Internship</option>
-                <option value="Conference">Conference</option>
-                <option value="Workshop">Workshop</option>
-                <option value="Competition">Competition</option>
-                <option value="Volunteering">Volunteering</option>
-                <option value="Graduate Opportunity">Graduate Opportunity</option>
-                <option value="Other">Other</option>
-            </select>
+            <a href="#department" class="admin-nav-link">
+                <span>⌂</span> Department Information
+            </a>
 
-            <label for="opportunity-description">Description</label>
-            <textarea id="opportunity-description" rows="4" required></textarea>
+            <span class="nav-label">SYSTEM</span>
 
-            <label for="opportunity-link">Application Link</label>
-            <input type="url" id="opportunity-link">
+            <a href="#website-settings" class="admin-nav-link">
+                <span>⚙</span> Website Settings
+            </a>
 
-            <button class="btn btn-primary" type="submit">Add Opportunity</button>
-        </form>
-    </section>
+            <a href="#activity" class="admin-nav-link">
+                <span>◷</span> Activity Log
+            </a>
 
-    <section class="panel">
-        <h2>Manage Announcements</h2>
-        <div id="admin-announcements"></div>
-    </section>
+        </nav>
 
-    <section class="panel">
-        <h2>Manage Opportunities</h2>
-        <div id="admin-opportunities"></div>
-    </section>
+        <div class="sidebar-bottom">
 
-    <p id="admin-message" class="message"></p>
+            <a href="index.html" class="admin-nav-link">
+                <span>↗</span> View Website
+            </a>
 
-</main>
+            <button id="logout-button" class="sidebar-logout">
+                <span>⇥</span> Sign Out
+            </button>
 
-<script type="module" src="js/admin.js"></script>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN WORKSPACE -->
+
+    <main class="admin-main">
+
+        <header class="admin-topbar">
+
+            <div>
+                <span class="eyebrow">AEBSA DIGITAL HUB</span>
+                <h2>Administration Centre</h2>
+            </div>
+
+            <div class="admin-top-actions">
+                <span class="admin-status">
+                    <i></i> Administration Mode
+                </span>
+            </div>
+
+        </header>
+
+
+        <div class="admin-content">
+
+            <!-- OVERVIEW -->
+
+            <section id="overview" class="admin-section">
+
+                <div class="admin-welcome">
+
+                    <div>
+                        <span class="eyebrow">ADMINISTRATOR WORKSPACE</span>
+
+                        <h1>Welcome to your control centre.</h1>
+
+                        <p>
+                            Manage departmental content, academic resources,
+                            student information and the AEBSA digital platform.
+                        </p>
+                    </div>
+
+                    <div class="welcome-badge">
+                        AEBSA
+                    </div>
+
+                </div>
+
+
+                <div class="admin-stats-grid">
+
+                    <article class="admin-stat-card">
+                        <span>Registered Students</span>
+                        <h2 id="student-count">—</h2>
+                        <small>Student accounts</small>
+                    </article>
+
+                    <article class="admin-stat-card">
+                        <span>Announcements</span>
+                        <h2 id="announcement-count">—</h2>
+                        <small>Published updates</small>
+                    </article>
+
+                    <article class="admin-stat-card">
+                        <span>Academic Resources</span>
+                        <h2 id="resource-count">—</h2>
+                        <small>Uploaded documents</small>
+                    </article>
+
+                    <article class="admin-stat-card">
+                        <span>Opportunities</span>
+                        <h2 id="opportunity-count">—</h2>
+                        <small>Available opportunities</small>
+                    </article>
+
+                </div>
+
+
+                <div class="admin-section-heading">
+                    <div>
+                        <span class="eyebrow">QUICK ACTIONS</span>
+                        <h2>Manage your platform</h2>
+                    </div>
+                </div>
+
+
+                <div class="admin-quick-grid">
+
+                    <a href="#announcements" class="quick-action">
+                        <span>◉</span>
+                        <strong>Post Announcement</strong>
+                        <small>Share departmental updates</small>
+                    </a>
+
+                    <a href="#past-questions" class="quick-action">
+                        <span>▤</span>
+                        <strong>Upload Past Questions</strong>
+                        <small>Add examination materials</small>
+                    </a>
+
+                    <a href="#resources" class="quick-action">
+                        <span>▣</span>
+                        <strong>Upload Resources</strong>
+                        <small>Share academic documents</small>
+                    </a>
+
+                    <a href="#gallery" class="quick-action">
+                        <span>▧</span>
+                        <strong>Add Pictures</strong>
+                        <small>Update the media gallery</small>
+                    </a>
+
+                    <a href="#events" class="quick-action">
+                        <span>◷</span>
+                        <strong>Create Event</strong>
+                        <small>Publish upcoming events</small>
+                    </a>
+
+                    <a href="#opportunities" class="quick-action">
+                        <span>✧</span>
+                        <strong>Add Opportunity</strong>
+                        <small>Share scholarships and internships</small>
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <!-- ANNOUNCEMENTS -->
+
+            <section id="announcements" class="admin-section">
+
+                <div class="admin-section-heading">
+                    <div>
+                        <span class="eyebrow">COMMUNICATION</span>
+                        <h2>Announcements</h2>
+                        <p>Publish and manage departmental updates.</p>
+                    </div>
+                </div>
+
+                <div class="admin-panel">
+
+                    <h3>Publish Announcement</h3>
+
+                    <form id="announcement-form">
+
+                        <label for="announcement-title">Announcement Title</label>
+                        <input id="announcement-title" type="text" required>
+
+                        <label for="announcement-body">Announcement Details</label>
+                        <textarea id="announcement-body" rows="5" required></textarea>
+
+                        <label for="announcement-audience">Audience</label>
+
+                        <select id="announcement-audience">
+                            <option value="all">Everyone</option>
+                            <option value="students">Students</option>
+                            <option value="lecturers">Lecturers</option>
+                        </select>
+
+                        <button class="btn btn-primary" type="submit">
+                            Publish Announcement
+                        </button>
+
+                    </form>
+
+                </div>
+
+                <div class="admin-panel">
+                    <h3>Published Announcements</h3>
+                    <div id="admin-announcements"></div>
+                </div>
+
+            </section>
+
+
+            <!-- OPPORTUNITIES -->
+
+            <section id="opportunities" class="admin-section">
+
+                <div class="admin-section-heading">
+                    <div>
+                        <span class="eyebrow">CAREER & DEVELOPMENT</span>
+                        <h2>Opportunities</h2>
+                        <p>Share scholarships, internships, competitions and programmes.</p>
+                    </div>
+                </div>
+
+                <div class="admin-panel">
+
+                    <h3>Add an Opportunity</h3>
+
+                    <form id="opportunity-form">
+
+                        <label for="opportunity-title">Opportunity Title</label>
+                        <input id="opportunity-title" required>
+
+                        <label for="opportunity-category">Category</label>
+
+                        <select id="opportunity-category" required>
+                            <option value="">Select Category</option>
+                            <option value="Scholarship">Scholarship</option>
+                            <option value="Internship">Internship</option>
+                            <option value="Conference">Conference</option>
+                            <option value="Workshop">Workshop</option>
+                            <option value="Competition">Competition</option>
+                            <option value="Volunteering">Volunteering</option>
+                            <option value="Graduate Opportunity">Graduate Opportunity</option>
+                            <option value="Other">Other</option>
+                        </select>
+
+                        <label for="opportunity-description">Description</label>
+                        <textarea id="opportunity-description" rows="4" required></textarea>
+
+                        <label for="opportunity-link">Application Link</label>
+                        <input type="url" id="opportunity-link">
+
+                        <button class="btn btn-primary" type="submit">
+                            Add Opportunity
+                        </button>
+
+                    </form>
+
+                </div>
+
+                <div class="admin-panel">
+                    <h3>Manage Opportunities</h3>
+                    <div id="admin-opportunities"></div>
+                </div>
+
+            </section>
+
+
+            <!-- PAST QUESTIONS -->
+
+            <section id="past-questions" class="admin-section">
+
+                <div class="admin-section-heading">
+                    <div>
+                        <span class="eyebrow">ACADEMIC ARCHIVE</span>
+                        <h2>Past Questions</h2>
+                        <p>Build a searchable examination archive for AEB students.</p>
+                    </div>
+                </div>
+
+                <div class="admin-panel">
+
+                    <h3>Upload Past Questions</h3>
+
+                    <form id="past-question-form">
+
+                        <label for="pq-course-code">Course Code</label>
+                        <input id="pq-course-code" placeholder="e.g. AEB 401" required>
+
+                        <label for="pq-course-title">Course Title</label>
+                        <input id="pq-course-title" required>
+
+                        <label for="pq-level">Level</label>
+
+                        <select id="pq-level" required>
+                            <option value="">Select Level</option>
+                            <option value="100">100 Level</option>
+                            <option value="200">200 Level</option>
+                            <option value="300">300 Level</option>
+                            <option value="400">400 Level</option>
+                        </select>
+
+                        <label for="pq-semester">Semester</label>
+
+                        <select id="pq-semester" required>
+                            <option value="">Select Semester</option>
+                            <option value="First Semester">First Semester</option>
+                            <option value="Second Semester">Second Semester</option>
+                        </select>
+
+                        <label for="pq-session">Academic Session</label>
+                        <input id="pq-session" placeholder="e.g. 2025/2026" required>
+
+                        <label for="pq-file">Past Question PDF</label>
+                        <input id="pq-file" type="file" accept=".pdf,application/pdf" required>
+
+                        <button type="submit" class="btn btn-primary">
+                            Upload Past Question
+                        </button>
+
+                    </form>
+
+                </div>
+
+                <div class="admin-panel">
+                    <h3>Uploaded Past Questions</h3>
+                    <div id="admin-past-questions"></div>
+                </div>
+
+            </section>
+
+
+            <!-- ACADEMIC RESOURCES -->
+
+            <section id="resources" class="admin-section">
+
+                <div class="admin-section-heading">
+                    <div>
+                        <span class="eyebrow">LEARNING MATERIALS</span>
+                        <h2>Academic Resources</h2>
+                        <p>Manage lecture notes, handouts, practical guides and other documents.</p>
+                    </div>
+                </div>
+
+                <div class="admin-panel">
+
+                    <h3>Upload Academic Resource</h3>
+
+                    <form id="resource-form">
+
+                        <label for="resource-title">Document Title</label>
+                        <input id="resource-title" required>
+
+                        <label for="resource-description">Description</label>
+                        <textarea id="resource-description" rows="3"></textarea>
+
+                        <label for="resource-category">Resource Category</label>
+
+                        <select id="resource-category" required>
+                            <option value="">Select Category</option>
+                            <option value="Lecture Notes">Lecture Notes</option>
+                            <option value="Handouts">Handouts</option>
+                            <option value="Practical Guides">Practical Guides</option>
+                            <option value="Course Materials">Course Materials</option>
+                            <option value="Research Materials">Research Materials</option>
+                            <option value="Other">Other</option>
+                        </select>
+
+                        <label for="resource-file">Select PDF</label>
+                        <input id="resource-file" type="file" accept=".pdf,application/pdf" required>
+
+                        <button type="submit" class="btn btn-primary">
+                            Upload Resource
+                        </button>
+
+                    </form>
+
+                </div>
+
+                <div class="admin-panel">
+                    <h3>Uploaded Resources</h3>
+                    <div id="admin-resources"></div>
+                </div>
+
+            </section>
+
+
+            <!-- MEDIA GALLERY -->
+
+            <section id="gallery" class="admin-section">
+
+                <div class="admin-section-heading">
+                    <div>
+                        <span class="eyebrow">DEPARTMENTAL MEDIA</span>
+                        <h2>Media & Gallery</h2>
+                        <p>Manage departmental pictures, event photographs and banners.</p>
+                    </div>
+                </div>
+
+                <div class="admin-panel">
+
+                    <h3>Upload Pictures</h3>
+
+                    <form id="gallery-form">
+
+                        <label for="gallery-title">Picture Title</label>
+                        <input id="gallery-title" required>
+
+                        <label for="gallery-description">Caption</label>
+                        <textarea id="gallery-description" rows="3"></textarea>
+
+                        <label for="gallery-category">Gallery Category</label>
+
+                        <select id="gallery-category" required>
+                            <option value="">Select Category</option>
+                            <option value="AEBSA Week">AEBSA Week</option>
+                            <option value="Departmental Events">Departmental Events</option>
+                            <option value="Field Trips">Field Trips</option>
+                            <option value="Academic Activities">Academic Activities</option>
+                            <option value="Executives">Executives</option>
+                            <option value="General">General</option>
+                        </select>
+
+                        <label for="gallery-file">Select Pictures</label>
+                        <input
+                            id="gallery-file"
+                            type="file"
+                            accept="image/jpeg,image/png,image/webp"
+                            multiple
+                            required
+                        >
+
+                        <button type="submit" class="btn btn-primary">
+                            Upload Pictures
+                        </button>
+
+                    </form>
+
+                </div>
+
+                <div class="admin-panel">
+                    <h3>Manage Gallery</h3>
+                    <div id="admin-gallery"></div>
+                </div>
+
+            </section>
+
+
+            <!-- EVENTS -->
+
+            <section id="events" class="admin-section">
+
+                <div class="admin-section-heading">
+                    <div>
+                        <span class="eyebrow">DEPARTMENTAL CALENDAR</span>
+                        <h2>Events & Programmes</h2>
+                        <p>Publish seminars, conferences, departmental activities and important dates.</p>
+                    </div>
+                </div>
+
+                <div class="admin-panel">
+
+                    <h3>Create Event</h3>
+
+                    <form id="event-form">
+
+                        <label for="event-title">Event Title</label>
+                        <input id="event-title" required>
+
+                        <label for="event-description">Event Description</label>
+                        <textarea id="event-description" rows="4" required></textarea>
+
+                        <label for="event-date">Event Date</label>
+                        <input id="event-date" type="date" required>
+
+                        <label for="event-location">Venue</label>
+                        <input id="event-location">
+
+                        <label for="event-image">Event Poster</label>
+                        <input id="event-image" type="file" accept="image/jpeg,image/png,image/webp">
+
+                        <button type="submit" class="btn btn-primary">
+                            Publish Event
+                        </button>
+
+                    </form>
+
+                </div>
+
+                <div class="admin-panel">
+                    <h3>Manage Events</h3>
+                    <div id="admin-events"></div>
+                </div>
+
+            </section>
+
+
+            <!-- STUDENTS -->
+
+            <section id="students" class="admin-section">
+
+                <div class="admin-section-heading">
+                    <div>
+                        <span class="eyebrow">STUDENT RECORDS</span>
+                        <h2>Student Management</h2>
+                        <p>View registered accounts and manage student access.</p>
+                    </div>
+                </div>
+
+                <div class="admin-panel">
+
+                    <h3>Registered Students</h3>
+
+                    <input
+                        type="search"
+                        id="student-search"
+                        placeholder="Search by name, email or matric number..."
+                    >
+
+                    <div id="admin-students"></div>
+
+                </div>
+
+            </section>
+
+
+            <!-- EXECUTIVES -->
+
+            <section id="executives" class="admin-section">
+
+                <div class="admin-section-heading">
+                    <div>
+                        <span class="eyebrow">STUDENT LEADERSHIP</span>
+                        <h2>AEBSA Executives</h2>
+                        <p>Manage the association's executive information.</p>
+                    </div>
+                </div>
+
+                <div class="admin-panel">
+
+                    <h3>Add Executive</h3>
+
+                    <form id="executive-form">
+
+                        <label for="executive-name">Full Name</label>
+                        <input id="executive-name" required>
+
+                        <label for="executive-position">Position</label>
+
+                        <select id="executive-position" required>
+                            <option value="">Select Position</option>
+                            <option value="President">President</option>
+                            <option value="Vice President">Vice President</option>
+                            <option value="Secretary General">Secretary General</option>
+                            <option value="Financial Secretary">Financial Secretary</option>
+                            <option value="Treasurer">Treasurer</option>
+                            <option value="Director of Socials">Director of Socials</option>
+                            <option value="Welfare Director">Welfare Director</option>
+                            <option value="Speaker">Speaker</option>
+                            <option value="Other">Other</option>
+                        </select>
+
+                        <label for="executive-level">Level</label>
+                        <input id="executive-level" placeholder="e.g. 400 Level">
+
+                        <label for="executive-photo">Profile Picture</label>
+                        <input id="executive-photo" type="file" accept="image/jpeg,image/png,image/webp">
+
+                        <label for="executive-bio">Short Biography</label>
+                        <textarea id="executive-bio" rows="3"></textarea>
+
+                        <button type="submit" class="btn btn-primary">
+                            Add Executive
+                        </button>
+
+                    </form>
+
+                </div>
+
+                <div class="admin-panel">
+                    <h3>Current Executives</h3>
+                    <div id="admin-executives"></div>
+                </div>
+
+            </section>
+
+
+            <!-- STAFF -->
+
+            <section id="staff" class="admin-section">
+
+                <div class="admin-section-heading">
+                    <div>
+                        <span class="eyebrow">DEPARTMENTAL DIRECTORY</span>
+                        <h2>Staff & Lecturers</h2>
+                        <p>Manage departmental staff profiles and information.</p>
+                    </div>
+                </div>
+
+                <div class="admin-panel">
+
+                    <h3>Add Staff Profile</h3>
+
+                    <form id="staff-form">
+
+                        <label for="staff-name">Full Name</label>
+                        <input id="staff-name" required>
+
+                        <label for="staff-position">Position / Designation</label>
+                        <input id="staff-position" required>
+
+                        <label for="staff-unit">Specialisation / Unit</label>
+                        <input id="staff-unit">
+
+                        <label for="staff-photo">Profile Picture</label>
+                        <input id="staff-photo" type="file" accept="image/jpeg,image/png,image/webp">
+
+                        <label for="staff-bio">Biography</label>
+                        <textarea id="staff-bio" rows="4"></textarea>
+
+                        <button type="submit" class="btn btn-primary">
+                            Add Staff Profile
+                        </button>
+
+                    </form>
+
+                </div>
+
+                <div class="admin-panel">
+                    <h3>Staff Directory</h3>
+                    <div id="admin-staff"></div>
+                </div>
+
+            </section>
+
+
+            <!-- DEPARTMENT INFORMATION -->
+
+            <section id="department" class="admin-section">
+
+                <div class="admin-section-heading">
+                    <div>
+                        <span class="eyebrow">DEPARTMENT PROFILE</span>
+                        <h2>Department Information</h2>
+                        <p>Manage the information students see about the department.</p>
+                    </div>
+                </div>
+
+                <div class="admin-panel">
+
+                    <h3>Update Department Information</h3>
+
+                    <form id="department-form">
+
+                        <label for="department-name">Department Name</label>
+                        <input id="department-name" value="Animal and Environmental Biology">
+
+                        <label for="department-description">Department Description</label>
+                        <textarea id="department-description" rows="5"></textarea>
+
+                        <label for="department-hod">Head of Department</label>
+                        <input id="department-hod">
+
+                        <label for="department-advisor">Staff Adviser</label>
+                        <input id="department-advisor">
+
+                        <label for="department-contact">Official Contact Email</label>
+                        <input id="department-contact" type="email">
+
+                        <button type="submit" class="btn btn-primary">
+                            Save Department Information
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+
+            <!-- WEBSITE SETTINGS -->
+
+            <section id="website-settings" class="admin-section">
+
+                <div class="admin-section-heading">
+                    <div>
+                        <span class="eyebrow">PLATFORM CONFIGURATION</span>
+                        <h2>Website Settings</h2>
+                        <p>Control key content and presentation on the public website.</p>
+                    </div>
+                </div>
+
+                <div class="admin-panel">
+
+                    <h3>Homepage Settings</h3>
+
+                    <form id="website-settings-form">
+
+                        <label for="site-welcome-title">Homepage Welcome Heading</label>
+                        <input id="site-welcome-title">
+
+                        <label for="site-welcome-message">Welcome Message</label>
+                        <textarea id="site-welcome-message" rows="4"></textarea>
+
+                        <label for="site-contact-email">Website Contact Email</label>
+                        <input id="site-contact-email" type="email">
+
+                        <label for="site-contact-phone">Contact Phone Number</label>
+                        <input id="site-contact-phone" type="tel">
+
+                        <label for="site-banner">Homepage Banner Image</label>
+                        <input id="site-banner" type="file" accept="image/jpeg,image/png,image/webp">
+
+                        <button type="submit" class="btn btn-primary">
+                            Save Website Settings
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+
+            <!-- ACTIVITY LOG -->
+
+            <section id="activity" class="admin-section">
+
+                <div class="admin-section-heading">
+                    <div>
+                        <span class="eyebrow">SYSTEM MONITORING</span>
+                        <h2>Activity Log</h2>
+                        <p>Review important actions performed within the administration centre.</p>
+                    </div>
+                </div>
+
+                <div class="admin-panel">
+
+                    <h3>Recent Administrative Activities</h3>
+
+                    <div id="admin-activity-log">
+                        <p>Activity records will appear here once logging is connected.</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- SYSTEM MESSAGE -->
+
+            <div id="admin-message" class="message" role="status" aria-live="polite"></div>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<script type="module" src="./js/admin.js"></script>
 
 </body>
 </html>
