@@ -1,0 +1,449 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --navy: #142b45;
+    --blue: #2463a5;
+    --royal: #347fc2;
+    --teal: #188c88;
+    --gold: #c59a45;
+    --coral: #e47761;
+    --cream: #f4f0e7;
+    --text: #25374a;
+    --muted: #718092;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #e9edf1;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    padding: 25px;
+}
+
+/* MAIN POSTER */
+
+.poster {
+    width: 210mm;
+    min-height: 297mm;
+    margin: auto;
+    background: var(--white);
+    padding: 12mm;
+    overflow: hidden;
+    box-shadow: 0 8px 35px rgba(20, 43, 69, 0.12);
+}
+
+/* HEADER */
+
+.header {
+    margin-bottom: 24px;
+}
+
+.top-strip {
+    height: 8px;
+    background: linear-gradient(
+        to right,
+        var(--navy) 0%,
+        var(--blue) 40%,
+        var(--teal) 75%,
+        var(--gold) 100%
+    );
+    margin-bottom: 18px;
+}
+
+.header-main {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding-bottom: 18px;
+    border-bottom: 2px solid #e8edf1;
+}
+
+.logo {
+    width: 85px;
+    height: 85px;
+    flex-shrink: 0;
+    object-fit: contain;
+}
+
+.association-logo {
+    width: 85px;
+    height: 85px;
+    flex-shrink: 0;
+    object-fit: contain;
+}
+
+.header-content h2 {
+    color: var(--navy);
+    font-family: 'Manrope', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+.header-content p {
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 4px;
+}
+
+.header-content h1 {
+    color: var(--blue);
+    font-family: 'Manrope', sans-serif;
+    font-size: 27px;
+    font-weight: 800;
+    margin-top: 9px;
+    letter-spacing: -0.7px;
+}
+
+/* EXECUTIVES SECTION */
+
+.executives {
+    margin-top: 22px;
+}
+
+.executives h2 {
+    color: var(--navy);
+    font-family: 'Manrope', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 14px;
+}
+
+.top-leaders {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: 13px;
+    margin-bottom: 16px;
+}
+
+.leader {
+    background: #f7f9fb;
+    border: 1px solid #e6ebef;
+    border-radius: 10px;
+    padding: 12px;
+    overflow: hidden;
+}
+
+.leader:first-child {
+    border-top: 4px solid var(--gold);
+}
+
+.leader:nth-child(2) {
+    border-top: 4px solid var(--blue);
+}
+
+.leader:nth-child(3) {
+    border-top: 4px solid var(--teal);
+}
+
+/* MAIN EXECUTIVE PORTRAITS */
+
+.portrait {
+    width: 100%;
+    height: 230px;
+    display: block;
+    object-fit: contain;
+    object-position: center;
+    background: #edf1f4;
+    border-radius: 7px;
+    margin-bottom: 11px;
+}
+
+.leader-details h3 {
+    color: var(--navy);
+    font-family: 'Manrope', sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.leader-details p {
+    color: var(--blue);
+    font-size: 10px;
+    font-weight: 700;
+    margin-top: 4px;
+    text-transform: uppercase;
+}
+
+/* OTHER FOUR EXECUTIVES */
+
+.other-leaders {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.officer {
+    background: #f7f9fb;
+    border: 1px solid #e6ebef;
+    border-radius: 9px;
+    padding: 10px;
+    border-bottom: 3px solid var(--teal);
+    overflow: hidden;
+}
+
+.officer:nth-child(2) {
+    border-bottom-color: var(--gold);
+}
+
+.officer:nth-child(3) {
+    border-bottom-color: var(--blue);
+}
+
+.officer:nth-child(4) {
+    border-bottom-color: var(--coral);
+}
+
+/* OFFICER PHOTOS */
+
+.officer-photo {
+    width: 100%;
+    height: 190px;
+    display: block;
+    object-fit: contain;
+    object-position: center;
+    background: #edf1f4;
+    border-radius: 6px;
+    margin-bottom: 9px;
+}
+
+.officer h3 {
+    color: var(--navy);
+    font-family: 'Manrope', sans-serif;
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.officer p {
+    color: var(--blue);
+    font-size: 9px;
+    font-weight: 700;
+    margin-top: 4px;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+/* ACHIEVEMENTS */
+
+.achievements {
+    margin-top: 25px;
+}
+
+.achievements h2 {
+    color: var(--navy);
+    font-family: 'Manrope', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.achievement-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.achievement {
+    padding: 16px;
+    border-radius: 9px;
+    background: #f0f6fb;
+    border-left: 4px solid var(--blue);
+}
+
+.achievement:nth-child(2) {
+    background: #eff8f6;
+    border-left-color: var(--teal);
+}
+
+.achievement h3 {
+    color: var(--navy);
+    font-family: 'Manrope', sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+.achievement p {
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.achievement a {
+    color: var(--blue);
+    font-weight: 800;
+    text-decoration: none;
+}
+
+/* FACULTY ELECTION SECTION */
+
+.faculty {
+    margin-top: 25px;
+}
+
+.faculty h2 {
+    color: var(--navy);
+    font-family: 'Manrope', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 7px;
+}
+
+.faculty > p {
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.6;
+    margin-bottom: 13px;
+}
+
+.winners {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+}
+
+.winner {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px;
+    background: #fbf8f1;
+    border: 1px solid #eee6d6;
+    border-radius: 9px;
+}
+
+/* FACULTY WINNER PHOTOS */
+
+.winner-image {
+    width: 105px;
+    height: 115px;
+    flex-shrink: 0;
+    object-fit: contain;
+    object-position: center;
+    background: #edf1f4;
+    border-radius: 6px;
+}
+
+.winner h3 {
+    color: var(--navy);
+    font-family: 'Manrope', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.winner p {
+    color: var(--blue);
+    font-size: 9px;
+    font-weight: 700;
+    margin-top: 5px;
+    line-height: 1.5;
+}
+
+/* CLOSING SECTION */
+
+.closing {
+    margin-top: 25px;
+    padding: 17px;
+    background: var(--navy);
+    border-radius: 9px;
+    text-align: center;
+}
+
+.closing h2 {
+    color: var(--white);
+    font-family: 'Manrope', sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.closing p {
+    color: #dce7f0;
+    font-size: 10px;
+    margin-top: 6px;
+    line-height: 1.6;
+}
+
+/* FOOTER */
+
+.footer {
+    margin-top: 17px;
+    padding-top: 12px;
+    border-top: 1px solid #e5e9ed;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer p {
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 600;
+}
+
+.footer strong {
+    color: var(--navy);
+}
+
+/* RESPONSIVE VIEW */
+
+@media screen and (max-width: 800px) {
+    body {
+        padding: 0;
+    }
+
+    .poster {
+        width: 100%;
+        min-height: auto;
+        padding: 20px;
+    }
+
+    .top-leaders {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .other-leaders {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .portrait {
+        height: 250px;
+    }
+
+    .officer-photo {
+        height: 220px;
+    }
+}
+
+/* PRINT SETTINGS */
+
+@media print {
+    @page {
+        size: A4 portrait;
+        margin: 0;
+    }
+
+    body {
+        background: white;
+        padding: 0;
+    }
+
+    .poster {
+        width: 210mm;
+        min-height: 297mm;
+        margin: 0;
+        box-shadow: none;
+    }
+
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+}
