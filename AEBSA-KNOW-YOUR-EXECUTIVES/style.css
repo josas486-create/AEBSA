@@ -1,0 +1,690 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Montserrat:wght@400;500;600;700;800;900&display=swap');
+
+
+/* =========================================
+   1. GENERAL SETTINGS
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+}
+
+body {
+    background: #dce2e5;
+    font-family: 'DM Sans', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 20px 0;
+    color: #f7f3e9;
+}
+
+
+/* =========================================
+   2. A4 POSTER
+========================================= */
+
+.poster {
+    width: 210mm;
+    height: 297mm;
+    min-height: 297mm;
+
+    padding: 9mm 10mm 8mm;
+
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+
+    display: flex;
+    flex-direction: column;
+
+    background:
+        radial-gradient(
+            circle at 10% 10%,
+            rgba(30, 103, 82, 0.35),
+            transparent 28%
+        ),
+
+        radial-gradient(
+            circle at 95% 80%,
+            rgba(30, 103, 82, 0.22),
+            transparent 30%
+        ),
+
+        linear-gradient(
+            145deg,
+            #071a20,
+            #102c32 55%,
+            #081b22
+        );
+
+    border: 1px solid #c6a65b;
+
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.25);
+}
+
+
+/* BACKGROUND DECORATION */
+
+.background-shape {
+    position: absolute;
+    border: 1px solid rgba(205, 173, 103, 0.13);
+    border-radius: 50%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.shape-one {
+    width: 300px;
+    height: 300px;
+    top: -170px;
+    right: -100px;
+}
+
+.shape-two {
+    width: 260px;
+    height: 260px;
+    bottom: -150px;
+    left: -120px;
+}
+
+
+/* =========================================
+   3. HEADER
+========================================= */
+
+.header {
+    text-align: center;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.university-tag {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 3px;
+
+    color: #d8bd7c;
+}
+
+.university-tag span {
+    width: 35px;
+    height: 1px;
+    background: #c6a65b;
+}
+
+
+/* LOGO */
+
+.logo-container {
+    width: 72px;
+    height: 72px;
+
+    margin: 10px auto 8px;
+    padding: 4px;
+
+    border: 2px solid #c6a65b;
+    border-radius: 50%;
+
+    background: #f5f0e3;
+
+    box-shadow: 0 0 0 5px rgba(198, 166, 91, 0.10);
+
+    overflow: hidden;
+}
+
+.logo-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 50%;
+}
+
+
+/* ASSOCIATION NAME */
+
+.association-name {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    line-height: 1.5;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+
+    color: #fffaf0;
+}
+
+.association-name span {
+    color: #d8bd7c;
+}
+
+
+/* HEADER DIVIDER */
+
+.header-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    margin: 10px auto;
+}
+
+.header-divider span {
+    width: 65px;
+    height: 1px;
+    background: #b99a56;
+}
+
+.header-divider i {
+    width: 7px;
+    height: 7px;
+
+    background: #d8bd7c;
+
+    transform: rotate(45deg);
+}
+
+
+/* MAIN TITLE */
+
+.heading-small {
+    font-size: 7px;
+    font-weight: 800;
+    letter-spacing: 3px;
+
+    color: #a9c8b9;
+
+    margin-bottom: 4px;
+}
+
+.main-heading h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 29px;
+    line-height: 1;
+
+    font-weight: 900;
+    letter-spacing: 1px;
+
+    color: #fffaf0;
+}
+
+.main-heading h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 34px;
+    line-height: 1.1;
+
+    font-weight: 900;
+    letter-spacing: 2px;
+
+    color: #d8bd7c;
+}
+
+.heading-description {
+    margin-top: 5px;
+
+    font-size: 7px;
+    letter-spacing: 1.8px;
+    font-weight: 700;
+
+    color: #c5d4cd;
+}
+
+
+/* SESSION BADGE */
+
+.session-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+
+    margin-top: 12px;
+    padding: 7px 17px;
+
+    background: rgba(198, 166, 91, 0.10);
+
+    border: 1px solid rgba(198, 166, 91, 0.65);
+    border-radius: 3px;
+}
+
+.session-label,
+.session-year {
+    font-size: 7px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.session-label {
+    color: #e2c982;
+}
+
+.session-year {
+    color: #fffaf0;
+}
+
+.session-divider {
+    width: 1px;
+    height: 12px;
+    background: #c6a65b;
+}
+
+
+/* =========================================
+   4. EXECUTIVE SECTION
+========================================= */
+
+.executives {
+    margin-top: 17px;
+    flex-shrink: 0;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin-bottom: 12px;
+}
+
+.section-number {
+    width: 27px;
+    height: 27px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #c6a65b;
+    color: #102c32;
+
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 900;
+}
+
+.section-title p {
+    font-size: 6px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+
+    color: #a9c8b9;
+}
+
+.section-title h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 0.6px;
+
+    color: #fffaf0;
+}
+
+.section-line {
+    flex: 1;
+    height: 1px;
+
+    background: linear-gradient(
+        to right,
+        #b99a56,
+        transparent
+    );
+
+    margin-left: 8px;
+}
+
+
+/* =========================================
+   5. EXECUTIVE GRID
+========================================= */
+
+.executive-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 10px;
+}
+
+
+/* =========================================
+   6. EXECUTIVE CARDS
+========================================= */
+
+.executive-card {
+    height: 46mm;
+    min-height: 46mm;
+
+    padding: 7px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.075),
+        rgba(255, 255, 255, 0.025)
+    );
+
+    border: 1px solid rgba(198, 166, 91, 0.40);
+
+    border-radius: 5px;
+
+    position: relative;
+    overflow: hidden;
+}
+
+
+/* SUBTLE GOLD ACCENT */
+
+.executive-card::before {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    top: 0;
+    bottom: 0;
+
+    width: 3px;
+
+    background: #c6a65b;
+}
+
+
+/* PRESIDENT CARD */
+
+.executive-card.president {
+    border-color: #d8bd7c;
+
+    background: linear-gradient(
+        135deg,
+        rgba(198, 166, 91, 0.17),
+        rgba(255, 255, 255, 0.035)
+    );
+}
+
+.executive-card.president::before {
+    background: #e3c77f;
+}
+
+
+/* =========================================
+   7. EXECUTIVE PHOTOGRAPHS
+========================================= */
+
+.portrait {
+    width: 100%;
+    height: 29mm;
+
+    flex-shrink: 0;
+
+    position: relative;
+    overflow: hidden;
+
+    border-radius: 3px;
+
+    background: #e8e4d8;
+
+    border: 1px solid rgba(216, 189, 124, 0.55);
+}
+
+.portrait img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: contain;
+    object-position: center;
+}
+
+
+/* REMOVE NUMBER BADGES */
+
+.rank {
+    display: none;
+}
+
+
+/* =========================================
+   8. EXECUTIVE INFORMATION
+========================================= */
+
+.executive-info {
+    width: 100%;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    padding: 2px 3px;
+}
+
+.office-label {
+    display: inline-block;
+    width: fit-content;
+
+    font-size: 5px;
+    font-weight: 800;
+    letter-spacing: 1px;
+
+    color: #a9c8b9;
+
+    padding-bottom: 3px;
+
+    border-bottom: 1px solid rgba(198, 166, 91, 0.45);
+}
+
+.executive-info h3 {
+    margin-top: 5px;
+
+    font-family: 'Montserrat', sans-serif;
+
+    font-size: 8.5px;
+    line-height: 1.35;
+
+    font-weight: 900;
+
+    color: #fffaf0;
+
+    overflow-wrap: anywhere;
+}
+
+.executive-info p {
+    margin-top: 5px;
+
+    font-size: 6.5px;
+    line-height: 1.4;
+
+    font-weight: 800;
+    letter-spacing: 0.7px;
+
+    color: #dfc27c;
+}
+
+
+/* SEVENTH EXECUTIVE CENTRED */
+
+.final-member {
+    grid-column: 2;
+    width: 100%;
+}
+
+
+/* =========================================
+   9. CLOSING MESSAGE
+========================================= */
+
+.closing {
+    text-align: center;
+
+    margin-top: 16px;
+    padding: 12px 5px;
+
+    border-top: 1px solid rgba(198, 166, 91, 0.35);
+    border-bottom: 1px solid rgba(198, 166, 91, 0.35);
+}
+
+.closing-decoration {
+    width: 35px;
+    height: 3px;
+
+    margin: 0 auto 8px;
+
+    background: #c6a65b;
+}
+
+.closing-small {
+    font-size: 7px;
+    font-weight: 800;
+    letter-spacing: 3px;
+
+    color: #a9c8b9;
+
+    margin-bottom: 5px;
+}
+
+.closing h2 {
+    font-family: 'Montserrat', sans-serif;
+
+    font-size: 14px;
+    line-height: 1.45;
+
+    font-weight: 900;
+    letter-spacing: 0.8px;
+
+    color: #fffaf0;
+}
+
+.closing h2 span {
+    color: #d8bd7c;
+}
+
+.closing-description {
+    margin-top: 6px;
+
+    font-size: 7px;
+    font-weight: 700;
+    letter-spacing: 1px;
+
+    color: #c5d4cd;
+}
+
+
+/* =========================================
+   10. FOOTER
+========================================= */
+
+footer {
+    text-align: center;
+
+    margin-top: auto;
+
+    padding-top: 12px;
+    padding-bottom: 3px;
+}
+
+.footer-brand {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 8px;
+
+    font-family: 'Montserrat', sans-serif;
+
+    font-size: 8px;
+    font-weight: 900;
+    letter-spacing: 1.2px;
+
+    color: #fffaf0;
+}
+
+.footer-brand span {
+    color: #d8bd7c;
+    font-size: 11px;
+}
+
+.footer-brand i {
+    height: 12px;
+    width: 1px;
+
+    background: #c6a65b;
+}
+
+footer p {
+    margin-top: 4px;
+
+    font-size: 5.5px;
+    font-weight: 700;
+    letter-spacing: 1px;
+
+    color: #a9c8b9;
+}
+
+
+/* =========================================
+   11. A4 PRINT SETTINGS
+========================================= */
+
+@page {
+    size: A4 portrait;
+    margin: 0;
+}
+
+@media print {
+
+    html,
+    body {
+        width: 210mm;
+        height: 297mm;
+
+        margin: 0;
+        padding: 0;
+
+        background: none;
+    }
+
+    body {
+        display: block;
+    }
+
+    .poster {
+        width: 210mm;
+        height: 297mm;
+        min-height: 297mm;
+
+        margin: 0;
+
+        padding: 9mm 10mm 8mm;
+
+        overflow: hidden;
+
+        box-shadow: none;
+        border: none;
+
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    * {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}
